@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070b">
+  <meta name="description" content="Silent Atlas Space Center — a source-grounded archive of space history, spacecraft, public orbits and authentic scientific evidence.">
+  <title>Silent Atlas · Space Center</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='%2305070b' stroke='%237ae6ff' stroke-width='3'/%3E%3Cpath d='M7 39c13-12 35-19 50-14' fill='none' stroke='%23f4f1e8' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/astronomy.browser.min.js" defer></script>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="space-center.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#space-center">Skip to the Space Center</a>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+  <div class="editorial-cursor" id="editorial-cursor" aria-hidden="true"><span></span></div>
+
+  <header class="site-header" aria-label="Primary">
+    <a class="wordmark" href="#top" aria-label="Silent Atlas home">
+      <span class="wordmark-mark" aria-hidden="true"></span>
+      <span>SILENT ATLAS</span>
+    </a>
+    <nav class="header-nav" aria-label="Explore">
+      <a href="#space-center">Center</a>
+      <a href="#timeline">History</a>
+      <a href="#investigation">Investigate</a>
+      <a href="#atlas">Atlas</a>
+      <a href="#mission-control-lab">Mission Lab</a>
+      <a href="#learning-hub">Notebook</a>
+    </nav>
+    <button class="lens-button" id="lens-button" type="button" aria-pressed="true" aria-controls="lens-panel" data-magnetic="0.18">
+      <span aria-hidden="true">◉</span> Truth Lens
+    </button>
+  </header>
+
+  <aside class="lens-panel" id="lens-panel" aria-label="Truth Lens legend">
+    <div>
+      <p class="eyebrow">Evidence is visible</p>
+      <p id="lens-state-copy">Every claim is showing its evidence type.</p>
+    </div>
+    <div class="lens-key" id="lens-key"></div>
+  </aside>
+
+  <aside class="chapter-dock" id="chapter-dock" aria-label="Mission chapters">
+    <p class="chapter-dock-label">Chapters</p>
+    <nav>
+      <a href="#investigation" data-chapter="investigation" aria-label="Chapter 1: InSight"><span aria-hidden="true">01</span><strong>InSight</strong></a>
+      <a href="#flight-lab" data-chapter="flight-lab" aria-label="Chapter 2: Ingenuity"><span aria-hidden="true">02</span><strong>Ingenuity</strong></a>
+      <a href="#traverse-lab" data-chapter="traverse-lab" aria-label="Chapter 3: Opportunity"><span aria-hidden="true">03</span><strong>Opportunity</strong></a>
+      <a href="#lunar-expedition" data-chapter="lunar-expedition" aria-label="Chapter 4: Apollo 15"><span aria-hidden="true">04</span><strong>Apollo 15</strong></a>
+    </nav>
+  </aside>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-orbit" aria-hidden="true">
+        <span class="orbit orbit-one"></span>
+        <span class="orbit orbit-two"></span>
+        <span class="orbit orbit-three"></span>
+        <span class="hero-world"></span>
+      </div>
+      <figure class="hero-exhibit" data-cursor-label="VIEW" aria-label="Apollo 15 Lunar Roving Vehicle photograph">
+        <img src="images/apollo15.jpg" alt="Astronaut David Scott works beside the Apollo 15 Lunar Roving Vehicle near Hadley Rille" width="1280" height="853" fetchpriority="high">
+        <figcaption aria-live="polite"><span>AS15-85-11451</span><span>HADLEY RILLE · 1971</span></figcaption>
+        <nav class="hero-exhibit-rail" aria-label="Archive exhibits">
+          <button class="is-active" type="button" data-exhibit-id="apollo15" data-cursor-label="VIEW" aria-pressed="true"><span>01</span><strong>Apollo 15</strong></button>
+          <button type="button" data-exhibit-id="insight" data-cursor-label="VIEW" aria-pressed="false"><span>02</span><strong>InSight</strong></button>
+          <button type="button" data-exhibit-id="ingenuity" data-cursor-label="VIEW" aria-pressed="false"><span>03</span><strong>Ingenuity</strong></button>
+          <button type="button" data-exhibit-id="opportunity" data-cursor-label="VIEW" aria-pressed="false"><span>04</span><strong>Opportunity</strong></button>
+        </nav>
+      </figure>
+      <div class="hero-copy">
+        <p class="kicker">A museum of signals, machines and memory</p>
+        <h1 id="hero-title"><span>The evidence</span><span>remains.</span></h1>
+        <p class="hero-deck">Read the record as it was made: launch logs, instrument traces, traverse maps and photographs from machines that worked beyond Earth.</p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#space-center" data-magnetic="0.24">Enter the archive</a>
+          <button class="text-action" id="open-search" type="button" aria-haspopup="dialog" data-magnetic="0.16">Search the archive <kbd>/</kbd></button>
+        </div>
+      </div>
+      <dl class="hero-stats" aria-label="Archive totals">
+        <div><dt id="stat-events">—</dt><dd>verified moments</dd></div>
+        <div><dt id="stat-sources">—</dt><dd>source systems</dd></div>
+        <div><dt id="stat-objects">—</dt><dd>connected objects</dd></div>
+      </dl>
+      <a class="scroll-cue" href="#space-center"><span>Begin with the archive</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <section class="manifesto" aria-label="Experience introduction">
+      <p class="manifesto-line"><span>Not a list of launches.</span></p>
+      <p class="manifesto-line"><span>Evidence, in motion.</span></p>
+      <p class="manifesto-note">Keep the boundary visible.</p>
+    </section>
+
+    <section class="evidence-constellation" aria-labelledby="constellation-title">
+      <div class="constellation-copy">
+        <p class="eyebrow">Read the chain</p>
+        <h2 id="constellation-title">From signal<br>to story.</h2>
+        <p id="constellation-note">Select a point. See what changes—and what must stay labelled.</p>
+      </div>
+      <div class="constellation-stage">
+        <svg class="constellation-lines" viewBox="0 0 800 260" aria-hidden="true">
+          <path d="M120 130H250M290 130H420M460 130H590" pathLength="1"></path>
+        </svg>
+        <div class="constellation-nodes" role="list" aria-label="Evidence chain">
+          <button class="constellation-node active" type="button" role="listitem" data-constellation="record"><span>01</span><strong>Record</strong><small>what was logged</small></button>
+          <button class="constellation-node" type="button" role="listitem" data-constellation="measurement"><span>02</span><strong>Measure</strong><small>what changed</small></button>
+          <button class="constellation-node" type="button" role="listitem" data-constellation="visualization"><span>03</span><strong>Render</strong><small>how we show it</small></button>
+          <button class="constellation-node" type="button" role="listitem" data-constellation="interpretation"><span>04</span><strong>Interpret</strong><small>what it may mean</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-center" id="space-center" aria-labelledby="space-center-title">
+      <header class="space-center-heading">
+        <div>
+          <p class="eyebrow">Silent Atlas mission control</p>
+          <h2 id="space-center-title">One center. Many ways into space.</h2>
+        </div>
+        <p>Choose a record. Keep the scale and uncertainty in view.</p>
+      </header>
+
+      <div class="center-tabs" role="tablist" aria-label="Space Center wings; swipe horizontally for more">
+        <button id="tab-solar" type="button" role="tab" aria-selected="true" aria-controls="panel-solar" data-center-wing="solar">Solar System</button>
+        <button id="tab-orbits" type="button" role="tab" aria-selected="false" aria-controls="panel-orbits" data-center-wing="orbits" tabindex="-1">Orbit Control</button>
+        <button id="tab-sky" type="button" role="tab" aria-selected="false" aria-controls="panel-sky" data-center-wing="sky" tabindex="-1">Sky Tonight</button>
+        <button id="tab-deep" type="button" role="tab" aria-selected="false" aria-controls="panel-deep" data-center-wing="deep" tabindex="-1">Deep Space</button>
+        <button id="tab-mars" type="button" role="tab" aria-selected="false" aria-controls="panel-mars" data-center-wing="mars" tabindex="-1">Mars Expedition</button>
+        <button id="tab-launches" type="button" role="tab" aria-selected="false" aria-controls="panel-launches" data-center-wing="launches" tabindex="-1">Launch Board</button>
+        <button id="tab-museum" type="button" role="tab" aria-selected="false" aria-controls="panel-museum" data-center-wing="museum" tabindex="-1">Mission Museum</button>
+      </div>
+
+      <div class="center-stage">
+        <section class="center-panel solar-panel" id="panel-solar" role="tabpanel" aria-labelledby="tab-solar" data-wing-panel="solar">
+          <div class="center-viewport">
+            <canvas id="solar-system-canvas" aria-label="Interactive readable-scale model of the eight planets orbiting the Sun"></canvas>
+            <div class="viewport-vignette" aria-hidden="true"></div>
+            <div class="viewport-label">
+              <span class="truth-chip" data-truth="scientific_visualization">Scientific visualization</span>
+              <span id="solar-status" role="status">Preparing the Solar System…</span>
+            </div>
+            <div class="view-controls" aria-label="Solar System controls">
+              <button id="solar-toggle" type="button" aria-pressed="false">Pause motion</button>
+              <label for="solar-speed">Orbit speed
+                <select id="solar-speed">
+                  <option value="8">Calm</option>
+                  <option value="32" selected>Accelerated</option>
+                  <option value="120">Century</option>
+                </select>
+              </label>
+              <button id="solar-reset" type="button">Overview</button>
+            </div>
+          </div>
+          <aside class="center-ledger" aria-labelledby="planet-name">
+            <p class="eyebrow">World inspector</p>
+            <h3 id="planet-name">Solar System</h3>
+            <p id="planet-kind" class="ledger-intro">Select a world to bring it into the museum light.</p>
+            <dl class="planet-facts">
+              <div><dt>Mean distance</dt><dd id="planet-distance">Readable scale</dd></div>
+              <div><dt>Orbital period</dt><dd id="planet-period">Eight worlds</dd></div>
+              <div><dt>Mean radius</dt><dd id="planet-radius">Physical values</dd></div>
+            </dl>
+            <div class="planet-dock" id="planet-dock" aria-label="Select a planet"></div>
+            <p class="evidence-boundary">Planet radii and distances are independently compressed for visibility. Motion uses reviewed mean periods and stylized circular paths; it does not claim current planetary longitude.</p>
+          </aside>
+        </section>
+
+        <section class="center-panel orbit-panel" id="panel-orbits" role="tabpanel" aria-labelledby="tab-orbits" data-wing-panel="orbits" hidden>
+          <div class="center-viewport">
+            <canvas id="orbit-canvas" aria-label="Interactive globe showing predicted positions for selected public satellites"></canvas>
+            <div class="viewport-vignette" aria-hidden="true"></div>
+            <div class="viewport-label">
+              <span class="truth-chip" data-truth="scientific_visualization">SGP4 prediction</span>
+              <span id="orbit-status" role="status">Orbit data loads when this wing opens.</span>
+            </div>
+            <div class="orbit-filters" role="group" aria-label="Satellite groups">
+              <button type="button" class="active" data-orbit-filter="all" aria-pressed="true">All selected</button>
+              <button type="button" data-orbit-filter="stations" aria-pressed="false">Stations</button>
+              <button type="button" data-orbit-filter="bright" aria-pressed="false">Visible craft</button>
+            </div>
+          </div>
+          <aside class="center-ledger" aria-labelledby="orbit-ledger-title">
+            <p class="eyebrow">Public orbit control</p>
+            <h3 id="orbit-ledger-title">Follow a spacecraft</h3>
+            <label class="satellite-picker" for="satellite-select">Tracked object
+              <select id="satellite-select" disabled><option>Loading records…</option></select>
+            </label>
+            <div class="orbit-time-controls" aria-labelledby="orbit-time-title">
+              <p class="orbit-control-title" id="orbit-time-title">Prediction time</p>
+              <label for="orbit-time">Choose a moment
+                <input id="orbit-time" type="datetime-local">
+              </label>
+              <div class="orbit-time-actions" role="group" aria-label="Adjust prediction time">
+                <button id="orbit-now" class="secondary-action" type="button">Now</button>
+                <button type="button" class="secondary-action" data-orbit-offset="-15">−15 min</button>
+                <button type="button" class="secondary-action" data-orbit-offset="15">+15 min</button>
+                <button id="orbit-playback" class="secondary-action" type="button" aria-pressed="false">Play 2 h arc</button>
+              </div>
+              <p id="orbit-time-label" class="orbit-time-label" role="status" aria-live="polite">Using device time</p>
+            </div>
+            <dl class="planet-facts orbit-facts">
+              <div><dt>Altitude</dt><dd id="satellite-altitude">—</dd></div>
+              <div><dt>Latitude</dt><dd id="satellite-latitude">—</dd></div>
+              <div><dt>Longitude</dt><dd id="satellite-longitude">—</dd></div>
+              <div><dt>Motion</dt><dd id="satellite-direction">—</dd></div>
+              <div><dt>Speed</dt><dd id="satellite-speed">—</dd></div>
+            </dl>
+            <p class="orbit-count"><strong id="orbit-count">0</strong> public records in this curated layer</p>
+            <p class="orbit-updated" id="orbit-updated" role="status" aria-live="polite">Dataset timestamp unavailable</p>
+            <p class="evidence-boundary">Positions are approximate SGP4 predictions from a cached CelesTrak OMM element set—not live spacecraft telemetry. The globe and object sizes are intentionally not to scale.</p>
+          </aside>
+        </section>
+
+        <section class="center-panel sky-panel" id="panel-sky" role="tabpanel" aria-labelledby="tab-sky" data-wing-panel="sky" hidden>
+          <div class="sky-workbench">
+            <div class="sky-dome">
+              <canvas id="sky-canvas" aria-label="Calculated horizon map for an example location in Kuala Lumpur"></canvas>
+              <div class="viewport-vignette" aria-hidden="true"></div>
+              <div class="viewport-label">
+                <span class="truth-chip" data-truth="scientific_visualization">Calculated sky</span>
+                <span id="sky-status" role="status">Sky calculations load when this wing opens.</span>
+              </div>
+            </div>
+            <aside class="sky-console" aria-labelledby="sky-console-title">
+              <p class="eyebrow">Personal observatory</p>
+              <h3 id="sky-console-title">What is above your horizon?</h3>
+              <p class="ledger-intro">Start with the labeled Kuala Lumpur example, enter coordinates, or explicitly share your device location.</p>
+              <div class="sky-inputs">
+                <label for="sky-latitude">Latitude
+                  <input id="sky-latitude" type="number" min="-90" max="90" step="0.0001" value="3.1390" inputmode="decimal">
+                </label>
+                <label for="sky-longitude">Longitude
+                  <input id="sky-longitude" type="number" min="-180" max="180" step="0.0001" value="101.6869" inputmode="decimal">
+                </label>
+                <label class="sky-time-field" for="sky-time">Your device date and time
+                  <input id="sky-time" type="datetime-local">
+                </label>
+              </div>
+              <div class="sky-actions">
+                <button id="calculate-sky" class="primary-action" type="button">Calculate this sky</button>
+                <button id="sky-now" class="secondary-action" type="button">Use current time</button>
+                <button id="sky-geolocate" class="secondary-action" type="button">Use my location</button>
+              </div>
+              <dl class="planet-facts sky-facts">
+                <div><dt>Light conditions</dt><dd id="sky-light">—</dd></div>
+                <div><dt>Moon phase</dt><dd id="sky-moon-phase">—</dd></div>
+                <div><dt>Moon illuminated</dt><dd id="sky-moon-light">—</dd></div>
+                <div><dt>Next sunrise</dt><dd id="sky-sunrise">—</dd></div>
+                <div><dt>Next sunset</dt><dd id="sky-sunset">—</dd></div>
+              </dl>
+              <p class="evidence-boundary">This is an Astronomy Engine model calculation—not a live photograph or weather forecast. Atmospheric refraction is generalized; clouds, terrain, buildings and local light pollution are not included.</p>
+            </aside>
+          </div>
+          <div class="sky-object-list" id="sky-object-list" aria-live="polite"></div>
+        </section>
+
+        <section class="center-panel mars-panel" id="panel-mars" role="tabpanel" aria-labelledby="tab-mars" data-wing-panel="mars" hidden>
+          <header class="mars-heading">
+            <div>
+              <p class="eyebrow">Planetary expedition desk</p>
+              <h3>Follow the evidence across Mars.</h3>
+            </div>
+            <p>Scrub a verified Opportunity traverse, then open the records that make the route meaningful.</p>
+          </header>
+          <div class="mars-workbench">
+            <div class="mars-map-shell">
+              <canvas id="mars-expedition-canvas" aria-label="Verified Opportunity corrected-local traverse route map"></canvas>
+              <div class="viewport-vignette" aria-hidden="true"></div>
+              <div class="viewport-label">
+                <span class="truth-chip" data-truth="historical_record">PDS historical record</span>
+                <span id="mars-route-status" role="status">Route data loads when this wing opens.</span>
+              </div>
+              <div class="mars-map-legend"><span><i class="legend-route"></i> Opportunity route</span><span><i class="legend-marker"></i> Current Sol</span></div>
+            </div>
+            <aside class="mars-console" aria-labelledby="mars-console-title">
+              <p class="eyebrow">Opportunity traverse · MER-B</p>
+              <h4 id="mars-console-title">Choose a day on the road.</h4>
+              <p class="ledger-intro">The route is rendered from the NASA PDS corrected-local traverse. It is a relative map, not a planetary latitude/longitude map.</p>
+              <label class="mars-sol-slider" for="mars-sol">Traverse position <span><b>Sol 1</b><b id="mars-sol-label">Sol 1</b></span>
+                <input id="mars-sol" type="range" min="1" max="5081" value="1">
+              </label>
+              <dl class="planet-facts mars-facts">
+                <div><dt>Current Sol</dt><dd id="mars-sol-value">1</dd></div>
+                <div><dt>Site / drive</dt><dd id="mars-site-value">0 / 0</dd></div>
+                <div><dt>Local X / Y</dt><dd id="mars-coordinate-value">0.0 / 0.0</dd></div>
+                <div><dt>Source vertices</dt><dd id="mars-vertices-value">1,159</dd></div>
+              </dl>
+              <p class="evidence-boundary">The PDS values are corrected local X/Y positions. They support route shape and chronology; they are not planetary coordinates, rover telemetry or a new terrain measurement.</p>
+            </aside>
+          </div>
+          <div class="mars-records" id="mars-records" aria-live="polite"></div>
+          <footer class="mars-boundary"><span>Choose a record to open the source-grounded investigation already preserved in Silent Atlas.</span><a href="https://an.rsl.wustl.edu/mera/AN/pages/mer/mer_traverse.htm" target="_blank" rel="noreferrer">Inspect the NASA PDS traverse archive</a></footer>
+        </section>
+
+        <section class="center-panel launch-panel" id="panel-launches" role="tabpanel" aria-labelledby="tab-launches" data-wing-panel="launches" hidden>
+          <header class="launch-heading">
+            <div>
+              <p class="eyebrow">Upcoming window</p>
+              <h3>Launch board</h3>
+            </div>
+            <div class="launch-snapshot">
+              <span class="truth-chip" data-truth="plan_or_target">Schedule record</span>
+              <span id="launch-updated" role="status" aria-live="polite">Loading cached schedule…</span>
+            </div>
+          </header>
+          <article class="next-launch" aria-labelledby="next-launch-name">
+            <div class="launch-countdown-block">
+              <span class="launch-status" id="next-launch-status">Loading</span>
+              <strong id="launch-countdown">—</strong>
+              <small id="launch-countdown-label">until scheduled time</small>
+            </div>
+            <div class="launch-feature-copy">
+              <p class="eyebrow" id="next-launch-provider">Schedule source</p>
+              <h4 id="next-launch-name">Preparing the launch board…</h4>
+              <p id="next-launch-mission">The cached schedule is loading from this deployment.</p>
+              <dl class="launch-facts">
+                <div><dt>Scheduled</dt><dd id="next-launch-time">—</dd></div>
+                <div><dt>Rocket</dt><dd id="next-launch-rocket">—</dd></div>
+                <div><dt>Pad</dt><dd id="next-launch-pad">—</dd></div>
+                <div><dt>Target</dt><dd id="next-launch-orbit">—</dd></div>
+              </dl>
+            </div>
+          </article>
+          <div class="launch-board-tools">
+            <label for="launch-search">Filter this schedule
+              <input id="launch-search" type="search" placeholder="Mission, provider, rocket or location">
+            </label>
+            <p><strong id="launch-count">0</strong> upcoming records in this snapshot</p>
+          </div>
+          <div class="launch-list" id="launch-list" aria-live="polite"></div>
+          <footer class="launch-boundary">
+            <p>Dates, windows, probability and status can change. A countdown reaching zero does not prove liftoff; outcome status requires a refreshed source record.</p>
+            <a href="https://ll.thespacedevs.com/docs" target="_blank" rel="noreferrer">Inspect Launch Library 2 documentation</a>
+          </footer>
+        </section>
+
+        <section class="center-panel deep-panel" id="panel-deep" role="tabpanel" aria-labelledby="tab-deep" data-wing-panel="deep" hidden>
+          <header class="deep-heading">
+            <div>
+              <p class="eyebrow">Multiwavelength observatory</p>
+              <h3>See what human eyes cannot.</h3>
+            </div>
+            <p>Compare authentic telescope observations without pretending that assigned scientific colors are natural-eye photographs.</p>
+          </header>
+
+          <div class="spectrum-workbench">
+            <figure class="spectrum-stage" id="spectrum-stage">
+              <img id="spectrum-base" alt="Hubble visible-light observation of the Crab Nebula rendered in assigned green color">
+              <img id="spectrum-overlay" alt="" aria-hidden="true">
+              <div class="spectrum-divider" aria-hidden="true"></div>
+              <figcaption>
+                <span>Visible · Hubble</span>
+                <span id="spectrum-stage-label">X-ray · Chandra</span>
+              </figcaption>
+            </figure>
+
+            <aside class="spectrum-console" aria-labelledby="spectrum-title">
+              <span class="truth-chip" data-truth="authentic_measurement">Telescope observation</span>
+              <p class="eyebrow">Crab Nebula · M1</p>
+              <h4 id="spectrum-title">One remnant. Five kinds of light.</h4>
+              <p id="spectrum-status" class="ledger-intro" role="status">Comparing Hubble visible light with Chandra X-ray data.</p>
+              <div class="spectrum-buttons" role="group" aria-label="Choose a Crab Nebula wavelength">
+                <button type="button" data-spectrum="radio">Radio</button>
+                <button type="button" data-spectrum="infrared">Infrared</button>
+                <button type="button" data-spectrum="visible">Visible</button>
+                <button type="button" data-spectrum="ultraviolet">Ultraviolet</button>
+                <button type="button" class="active" data-spectrum="xray" aria-pressed="true">X-ray</button>
+              </div>
+              <label class="spectrum-slider" for="spectrum-compare">Comparison curtain
+                <span><b>Hubble visible</b><b id="spectrum-slider-label">Chandra X-ray</b></span>
+                <input id="spectrum-compare" type="range" min="0" max="100" value="52">
+              </label>
+              <dl class="planet-facts deep-facts">
+                <div><dt>Observatory</dt><dd id="spectrum-observatory">Chandra X-ray Observatory</dd></div>
+                <div><dt>Reveals</dt><dd id="spectrum-reveals">High-energy particles driven by the pulsar.</dd></div>
+                <div><dt>Distance</dt><dd id="spectrum-distance">6,500 light-years</dd></div>
+                <div><dt>Coordinates</dt><dd id="spectrum-coordinates">05h 34m 31.94s · +22° 00′ 52.2″</dd></div>
+              </dl>
+              <p class="evidence-boundary">These are observation products rendered with assigned colors. Radio, infrared, ultraviolet and X-ray light are outside normal human vision. The curtain is a qualitative comparison, not a calibrated measurement tool.</p>
+            </aside>
+          </div>
+
+          <div class="deep-learning-grid">
+            <article class="spectrum-question" aria-labelledby="spectrum-question-title">
+              <p class="eyebrow">Evidence challenge</p>
+              <h4 id="spectrum-question-title">Which view best isolates the highest-energy particles driven by the central pulsar?</h4>
+              <div id="spectrum-answer-options" class="prediction-options" role="group" aria-label="Choose a wavelength">
+                <button type="button" data-spectrum-answer="radio">Radio</button>
+                <button type="button" data-spectrum-answer="infrared">Infrared</button>
+                <button type="button" data-spectrum-answer="visible">Visible</button>
+                <button type="button" data-spectrum-answer="ultraviolet">Ultraviolet</button>
+                <button type="button" data-spectrum-answer="xray">X-ray</button>
+              </div>
+              <p id="spectrum-feedback" class="prediction-feedback" role="status">Choose a band, then compare your prediction with the observation record.</p>
+            </article>
+
+            <article class="spectrum-film">
+              <div>
+                <p class="eyebrow">NASA scientific visualization · 36 seconds</p>
+                <h4>Travel from radio to X-ray.</h4>
+                <p id="spectrum-film-description">This edited NASA/STScI sequence shows how different observatories reveal different physical structures in the same remnant. It is not a real-time or natural-color movie.</p>
+              </div>
+              <video controls preload="metadata" aria-describedby="spectrum-film-description">
+                <source data-src="video/crab-spectrum-36s.mp4" type="video/mp4">
+                Your browser cannot play the local NASA visualization. The five still observations remain available above.
+              </video>
+            </article>
+          </div>
+
+          <article class="pillars-observatory" aria-labelledby="pillars-title">
+            <div class="pillars-copy">
+              <span class="truth-chip" data-truth="authentic_measurement">Telescope observations</span>
+              <p class="eyebrow">Pillars of Creation · M16</p>
+              <h4 id="pillars-title">Move between Hubble and Webb.</h4>
+              <p>Hubble's visible-light portrait emphasizes opaque dust columns and ionized edges. Webb's NIRCam composite uses six near-infrared filters to reveal many young stars and more translucent structure.</p>
+              <dl class="planet-facts deep-facts">
+                <div><dt>Distance</dt><dd>6,500 light-years</dd></div>
+                <div><dt>Constellation</dt><dd>Serpens</dd></div>
+                <div><dt>Webb exposure</dt><dd>14 August 2022</dd></div>
+                <div><dt>Image field</dt><dd>About 8 light-years across</dd></div>
+              </dl>
+              <label class="spectrum-slider" for="pillars-compare">Observation curtain
+                <span><b>Hubble visible</b><b>Webb near-infrared</b></span>
+                <input id="pillars-compare" type="range" min="0" max="100" value="50">
+              </label>
+              <p class="evidence-boundary">These are separate assigned-color composites from different instruments and fields of view. The comparison is educational and qualitative, not a pixel-calibrated scientific analysis.</p>
+            </div>
+            <figure class="pillars-stage" id="pillars-stage">
+              <img id="pillars-hubble" alt="Hubble visible-light portrait of the Pillars of Creation">
+              <img id="pillars-webb" class="pillars-overlay" alt="" aria-hidden="true">
+              <div class="pillars-divider" aria-hidden="true"></div>
+              <figcaption><span>Hubble · visible</span><span>Webb · NIRCam</span></figcaption>
+            </figure>
+          </article>
+
+          <footer class="deep-sources">
+            <p>Object positions, distances, instruments, filters, credits and interpretation are retained in the bundled evidence record.</p>
+            <div>
+              <a href="https://science.nasa.gov/asset/hubble/hubble-space-telescope-visible-image-of-the-crab-nebula/" target="_blank" rel="noreferrer">NASA Crab observation record</a>
+              <a href="https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/" target="_blank" rel="noreferrer">NASA Webb observation record</a>
+            </div>
+          </footer>
+        </section>
+
+        <section class="center-panel museum-panel" id="panel-museum" role="tabpanel" aria-labelledby="tab-museum" data-wing-panel="museum" hidden>
+          <div class="museum-intro">
+            <p class="eyebrow">Four flagship investigations</p>
+            <h3>Do not just watch history. Work with its evidence.</h3>
+            <p>Each gallery combines authentic records, a hands-on investigation and an explicit boundary between measurement, reconstruction and teaching simulation.</p>
+          </div>
+          <nav class="museum-portals" aria-label="Open a mission gallery">
+            <a href="#investigation"><span>01 · InSight</span><strong>Hear a transformed Mars seismic record</strong><small>Authentic measurement · sonification</small></a>
+            <a href="#flight-lab"><span>02 · Ingenuity</span><strong>Explore all 72 documented flights</strong><small>NASA historical record</small></a>
+            <a href="#traverse-lab"><span>03 · Opportunity</span><strong>Trace fourteen years across Meridiani</strong><small>Mission archive · relative traverse</small></a>
+            <a href="#lunar-expedition"><span>04 · Apollo 15</span><strong>Plan field science at Hadley–Apennine</strong><small>Teaching simulation · documented context</small></a>
+          </nav>
+        </section>
+      </div>
+    </section>
+
+    <section class="timeline-shell" id="timeline" aria-labelledby="timeline-title">
+      <header class="section-heading">
+        <p class="eyebrow">The long ascent · archive 01—10</p>
+        <h2 id="timeline-title">History at human scale</h2>
+        <div class="history-heading-row">
+          <p>A moving archive. Hover a record. Open its source trail.</p>
+          <p class="history-readout" id="history-readout" aria-live="polite">ERA 01 / 10 · Prehistory–1542 · The Sky Before Spaceflight</p>
+        </div>
+        <p class="history-caption" id="history-caption" aria-live="polite" hidden></p>
+        <div class="history-filter-row" aria-label="Filter the historical archive">
+          <span class="history-filter-label">View by</span>
+          <div class="history-filter-controls" role="group" aria-label="Evidence type">
+            <button class="history-filter is-active" type="button" data-history-filter="all" aria-pressed="true">All <span>64</span></button>
+            <button class="history-filter" type="button" data-history-filter="historical_record" aria-pressed="false">Records <span>—</span></button>
+            <button class="history-filter" type="button" data-history-filter="historical_interpretation" aria-pressed="false">Interpretations <span>—</span></button>
+          </div>
+          <button class="history-motion-toggle" id="history-motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+          <p class="history-filter-note" id="history-filter-note" aria-live="polite">64 moments</p>
+        </div>
+      </header>
+      <nav class="era-rail" id="era-rail" aria-label="Historical eras"></nav>
+      <div id="timeline-content" class="timeline-content" aria-live="polite"></div>
+    </section>
+
+    <section class="investigation" id="investigation" aria-labelledby="investigation-title">
+      <header class="section-heading investigation-heading">
+        <p class="eyebrow">Flagship investigation 01 · Mars · 2022</p>
+        <h2 id="investigation-title">Listen to a world<br>without calling it sound.</h2>
+        <p>Enter InSight event S1222a through a real seismic record, an explicitly transformed sonification and a museum-scale spacecraft study.</p>
+      </header>
+
+      <div class="mission-film" id="insight-film" data-film-state="silence" aria-label="InSight mission film">
+        <div class="mission-film-stage" aria-hidden="true">
+          <span class="film-mars"></span>
+          <span class="film-orbit film-orbit-one"></span>
+          <span class="film-orbit film-orbit-two"></span>
+          <span class="film-signal-pulse"></span>
+          <span class="film-scanline"></span>
+        </div>
+        <div class="mission-film-copy">
+          <p class="eyebrow">Mission film · scroll to change the record</p>
+          <span class="film-truth-label" id="insight-film-truth">Historical context</span>
+          <p class="mission-film-status" id="insight-film-status" aria-live="polite">Silence is still a record.</p>
+        </div>
+        <div class="mission-film-beats" role="list" aria-label="InSight film beats">
+          <article class="mission-film-beat is-active" data-insight-beat="silence" role="listitem" tabindex="0">
+            <span>01</span><strong>Silence</strong><small>Before the signal</small>
+          </article>
+          <article class="mission-film-beat" data-insight-beat="signal" role="listitem" tabindex="0">
+            <span>02</span><strong>Signal</strong><small>S1222a enters the archive</small>
+          </article>
+          <article class="mission-film-beat" data-insight-beat="reading" role="listitem" tabindex="0">
+            <span>03</span><strong>Reading</strong><small>Evidence becomes a claim</small>
+          </article>
+        </div>
+      </div>
+
+      <div class="insight-cinema">
+        <div class="insight-model" id="insight-model-stage">
+          <model-viewer
+            id="insight-model"
+            src="models/insight.glb"
+            poster="images/insight-final-selfie.jpg"
+            alt="Interactive three-dimensional visualization of NASA's InSight lander"
+            camera-controls
+            auto-rotate
+            rotation-per-second="6deg"
+            touch-action="pan-y"
+            interaction-prompt="auto"
+            shadow-intensity="1"
+            exposure="0.72"
+            loading="lazy"
+            reveal="auto">
+            <div class="model-prompt" slot="poster">Loading interactive InSight model…</div>
+          </model-viewer>
+          <div class="model-caption">
+            <span class="truth-chip" data-truth="scientific_visualization">Scientific visualization</span>
+            <p>NASA 3D model · scientific visualization, not an instrument measurement</p>
+          </div>
+        </div>
+
+        <article class="signal-console" aria-labelledby="signal-title">
+          <header class="signal-header">
+            <div>
+              <p class="eyebrow">SEIS / XB.ELYSE.02.BHU</p>
+              <h3 id="signal-title">S1222a signal room</h3>
+            </div>
+            <span class="signal-live" id="signal-state">Record ready</span>
+          </header>
+
+          <div class="signal-truth-row">
+            <span class="truth-chip" data-truth="authentic_measurement">Authentic measurement</span>
+            <span class="truth-chip" data-truth="scientific_visualization">Derived display series</span>
+            <span class="truth-chip" data-truth="interpretation">50× sonification</span>
+          </div>
+
+          <div class="waveform-wrap">
+            <canvas id="insight-waveform" role="img" aria-label="S1222a BHU seismic waveform from 23:25 to 23:40 UTC, with catalog phase markers"></canvas>
+            <div class="wave-readout" id="wave-readout" aria-live="polite">23:25:00 UTC · detrended instrument counts</div>
+          </div>
+          <input id="wave-scrubber" class="wave-scrubber" type="range" min="0" max="8999" value="0" aria-label="Move through the S1222a seismic waveform">
+          <div class="phase-timeline" aria-label="Catalog phase markers">
+            <span>23:25</span><span><b>P</b> 23:27:45</span><span><b>S</b> 23:31:20</span><span>23:40 UTC</span>
+          </div>
+
+          <div class="signal-actions">
+            <button class="primary-action" id="play-sonification" type="button">Play 50× sonification</button>
+            <button class="secondary-action" id="reset-signal" type="button">Reset</button>
+          </div>
+          <p class="sonification-warning"><strong>This is not a microphone recording.</strong> Playback normalizes the derived 10 Hz series and accelerates the 15-minute window to about 18 seconds so the pattern can be heard.</p>
+
+          <dl class="signal-ledger">
+            <div><dt>Event</dt><dd>S1222a · quality A</dd></div>
+            <div><dt>Origin</dt><dd>2022-05-04 23:23:07 UTC ±4.8 s</dd></div>
+            <div><dt>Catalog magnitude</dt><dd>M<sub>W</sub> 4.6</dd></div>
+            <div><dt>Display unit</dt><dd>Detrended instrument counts</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="investigation-lab">
+        <article class="prediction-card" aria-labelledby="prediction-title">
+          <p class="eyebrow">Predict before revealing</p>
+          <h3 id="prediction-title">Which catalog phase is marked first in this event window?</h3>
+          <div class="prediction-options" role="group" aria-labelledby="prediction-title">
+            <button type="button" data-answer="s">S phase</button>
+            <button type="button" data-answer="p">P phase</button>
+            <button type="button" data-answer="r1">R1 phase</button>
+          </div>
+          <p class="prediction-feedback" id="prediction-feedback" aria-live="polite">Choose a phase, then compare your prediction with the catalog markers above.</p>
+        </article>
+
+        <article class="notebook-card" aria-labelledby="notebook-title">
+          <p class="eyebrow">Evidence notebook</p>
+          <h3 id="notebook-title">Write what the record supports.</h3>
+          <label for="notebook-entry">Your observation</label>
+          <textarea id="notebook-entry" rows="4" placeholder="Example: The S marker appears after the P marker in the displayed catalog picks."></textarea>
+          <div class="notebook-actions">
+            <button class="secondary-action" id="save-notebook" type="button">Save observation</button>
+            <span id="notebook-status" aria-live="polite">Stored only on this device.</span>
+          </div>
+        </article>
+      </div>
+
+      <section class="method-drawer" aria-labelledby="insight-method-toggle">
+        <button class="method-toggle" id="insight-method-toggle" type="button" aria-expanded="false" aria-controls="insight-method-content">Inspect processing, limitations and sources</button>
+        <div class="method-drawer-grid" id="insight-method-content" hidden>
+          <div><h3>Measurement</h3><p>The source is EarthScope FDSN GeoCSV for the InSight SEIS Very Broad Band instrument, BHU channel, from 23:25–23:40 UTC.</p></div>
+          <div><h3>Transformation</h3><p>Samples were time-sorted, exact duplicates removed, averaged into 0.1-second bins and median-detrended. No instrument response was removed.</p></div>
+          <div><h3>Listening layer</h3><p>The browser repeats and normalizes samples into an audio buffer. That sonification is an interpretation of data, not acoustic sound recorded on Mars.</p></div>
+          <div><h3>Primary trail</h3><p><a href="https://ds.iris.edu/ds/mars-events/" target="_blank" rel="noreferrer">EarthScope Mars event catalog</a><br><a href="https://doi.org/10.1029/2022GL101543" target="_blank" rel="noreferrer">Kawamura et al. S1222a paper</a><br><a href="https://doi.org/10.12686/a21" target="_blank" rel="noreferrer">Marsquake Service catalog v14</a></p></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="flight-lab" id="flight-lab" aria-labelledby="flight-lab-title">
+      <header class="section-heading flight-lab-heading">
+        <p class="eyebrow">Flagship investigation 02 · Mars · 2021–2024</p>
+        <h2 id="flight-lab-title">Five flights became<br>seventy-two.</h2>
+        <p>Follow Ingenuity's complete NASA flight record. Compare every documented distance, altitude, speed and duration without turning the log into an invented route.</p>
+      </header>
+
+      <div class="mission-film ingenuity-film" id="ingenuity-film" data-film-state="lift" aria-label="Ingenuity mission film">
+        <div class="mission-film-stage" aria-hidden="true">
+          <span class="film-mars"></span><span class="film-orbit film-orbit-one"></span><span class="film-orbit film-orbit-two"></span><span class="film-signal-pulse"></span><span class="film-scanline"></span>
+        </div>
+        <div class="mission-film-copy">
+          <p class="eyebrow">Mission film · 72 documented flights</p>
+          <span class="film-truth-label" id="ingenuity-film-truth">Historical record</span>
+          <p class="mission-film-status" id="ingenuity-film-status" aria-live="polite">Lift begins as a measured record.</p>
+        </div>
+        <div class="mission-film-beats" role="list" aria-label="Ingenuity film beats">
+          <article class="mission-film-beat is-active" data-ingenuity-beat="lift" role="listitem" tabindex="0"><span>01</span><strong>Lift</strong><small>Flight 01 · first hover</small></article>
+          <article class="mission-film-beat" data-ingenuity-beat="range" role="listitem" tabindex="0"><span>02</span><strong>Range</strong><small>Flight 36 · the log widens</small></article>
+          <article class="mission-film-beat" data-ingenuity-beat="record" role="listitem" tabindex="0"><span>03</span><strong>Record</strong><small>Flight 61 · 24 m maximum</small></article>
+        </div>
+      </div>
+
+      <div class="flight-cinema">
+        <figure class="hover-film">
+          <video id="ingenuity-hover-film" controls muted playsinline preload="metadata" poster="images/ingenuity-valinor.jpg">
+            <source src="video/ingenuity-first-hover.mp4" type="video/mp4">
+            Your browser cannot play this NASA camera record. The flight log and transcript-level description remain available below.
+          </video>
+          <figcaption>
+            <span class="truth-chip" data-truth="historical_record">Historical camera record</span>
+            <p>Perseverance Mastcam-Z view of Ingenuity hovering · NASA/JPL-Caltech/ASU/MSSS</p>
+          </figcaption>
+        </figure>
+
+        <div class="ingenuity-model" id="ingenuity-model-stage">
+          <model-viewer
+            id="ingenuity-model"
+            src="models/ingenuity.glb"
+            poster="images/ingenuity-valinor.jpg"
+            alt="Interactive three-dimensional visualization of NASA's Ingenuity Mars Helicopter"
+            camera-controls
+            auto-rotate
+            rotation-per-second="6deg"
+            touch-action="pan-y"
+            interaction-prompt="auto"
+            shadow-intensity="1.2"
+            exposure="0.85"
+            loading="lazy"
+            reveal="auto">
+            <div class="model-prompt" slot="poster">Load the interactive Ingenuity model</div>
+          </model-viewer>
+          <div class="model-caption">
+            <span class="truth-chip" data-truth="scientific_visualization">Scientific visualization</span>
+            <p>Official NASA 3D resource · rotate and zoom with pointer, touch or keyboard</p>
+          </div>
+        </div>
+      </div>
+
+      <article class="flight-console" aria-labelledby="flight-console-title">
+        <header class="flight-console-header">
+          <div>
+            <p class="eyebrow">NASA official flight log · all 72 records</p>
+            <h3 id="flight-console-title">Flight laboratory</h3>
+          </div>
+          <span class="flight-counter" id="flight-counter">Flight 01 / 72</span>
+        </header>
+
+        <div class="flight-summary" aria-label="Ingenuity mission totals">
+          <div><strong>72</strong><span>documented flights</span></div>
+          <div><strong>≈17 km</strong><span>horizontal distance</span></div>
+          <div><strong>≈128.8 min</strong><span>flight time</span></div>
+          <div><strong>24 m</strong><span>highest altitude</span></div>
+        </div>
+
+        <div class="flight-workbench">
+          <div class="flight-chart-panel">
+            <div class="metric-switcher" role="group" aria-label="Choose flight metric">
+              <button type="button" class="active" data-flight-metric="horizontalDistanceM" aria-pressed="true">Distance</button>
+              <button type="button" data-flight-metric="maxAltitudeM" aria-pressed="false">Altitude</button>
+              <button type="button" data-flight-metric="maxGroundSpeedMps" aria-pressed="false">Speed</button>
+              <button type="button" data-flight-metric="durationSeconds" aria-pressed="false">Duration</button>
+            </div>
+            <div class="flight-chart-wrap">
+              <canvas id="ingenuity-chart" role="img" aria-label="Bar chart comparing horizontal distance across all 72 documented Ingenuity flights"></canvas>
+              <p class="chart-axis-note" id="flight-axis-note">Horizontal distance · metres</p>
+            </div>
+            <label class="flight-slider-label" for="flight-slider">Inspect flight <output id="flight-slider-output" for="flight-slider">1</output></label>
+            <input id="flight-slider" class="flight-slider" type="range" min="1" max="72" value="1">
+          </div>
+
+          <aside class="flight-record" id="flight-record" aria-live="polite">
+            <p class="flight-record-kicker">Selected historical record</p>
+            <h4>Flight 1</h4>
+            <p class="flight-record-date">Sol 58 · April 19, 2021 Pacific date</p>
+            <dl>
+              <div><dt>Distance</dt><dd>0 m</dd></div>
+              <div><dt>Altitude</dt><dd>3 m</dd></div>
+              <div><dt>Max speed</dt><dd>0 m/s</dd></div>
+              <div><dt>Duration</dt><dd>39.1 s</dd></div>
+            </dl>
+            <p class="flight-record-route">Wright Brothers Field · vertical flight; no destination recorded</p>
+            <span class="truth-chip" data-truth="historical_record">Historical record</span>
+          </aside>
+        </div>
+      </article>
+
+      <div class="flight-learning">
+        <article class="prediction-card" aria-labelledby="flight-prediction-title">
+          <p class="eyebrow">Predict, then inspect</p>
+          <h3 id="flight-prediction-title">Which flight reached the log's highest altitude?</h3>
+          <div class="prediction-options flight-prediction-options" role="group" aria-labelledby="flight-prediction-title">
+            <button type="button" data-flight-answer="59">Flight 59</button>
+            <button type="button" data-flight-answer="61">Flight 61</button>
+            <button type="button" data-flight-answer="68">Flight 68</button>
+          </div>
+          <p class="prediction-feedback" id="flight-prediction-feedback" aria-live="polite">Commit to a prediction before switching the chart to altitude.</p>
+        </article>
+
+        <article class="flight-evidence-card" aria-labelledby="flight-evidence-title">
+          <p class="eyebrow">What the record does not contain</p>
+          <h3 id="flight-evidence-title">A log is not a map.</h3>
+          <p>The NASA table records flight metrics and named airfields, but it does not provide a coordinate for every movement. Silent Atlas therefore does not draw a fabricated traverse line.</p>
+          <button class="secondary-action" id="save-flight-note" type="button">Save this evidence rule</button>
+          <span id="flight-note-status" aria-live="polite">Stored only on this device.</span>
+        </article>
+      </div>
+
+      <section class="method-drawer flight-method" aria-labelledby="flight-method-toggle">
+        <button class="method-toggle" id="flight-method-toggle" type="button" aria-expanded="false" aria-controls="flight-method-content">Inspect dates, provenance, assets and limitations</button>
+        <div class="method-drawer-grid" id="flight-method-content" hidden>
+          <div><h3>Historical data</h3><p>All 72 rows were transcribed from NASA's official flight-log PDF. The included source copy has SHA-256 <code>dcf0…e11</code>.</p></div>
+          <div><h3>Date policy</h3><p>NASA labels the dates as Pacific time. Silent Atlas preserves those dates and does not infer UTC timestamps.</p></div>
+          <div><h3>Documentary media</h3><p>The hover film and Valinor Hills photograph are NASA/JPL-Caltech mission records. The 3D model is a NASA scientific visualization.</p></div>
+          <div><h3>Primary trail</h3><p><a href="https://science.nasa.gov/wp-content/uploads/2024/06/ingenuity-helicopter-flight-log.pdf" target="_blank" rel="noreferrer">NASA 72-flight log</a><br><a href="https://science.nasa.gov/resource/perseverances-mastcam-z-video-of-ingenuity-hovering/" target="_blank" rel="noreferrer">Mastcam-Z hover record</a><br><a href="https://science.nasa.gov/3d-resources/ingenuity-mars-helicopter/" target="_blank" rel="noreferrer">NASA 3D model</a></p></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="traverse-lab" id="traverse-lab" aria-labelledby="traverse-lab-title">
+      <header class="section-heading traverse-heading">
+        <p class="eyebrow">Flagship investigation 03 · Mars · 2004–2018</p>
+        <h2 id="traverse-lab-title">Ninety sols became<br>almost fifteen years.</h2>
+        <p>Trace Opportunity's historical traverse through corrected local PDS coordinates—without turning them into latitude, longitude or an invented planetary map.</p>
+      </header>
+
+      <div class="mission-film opportunity-film" id="opportunity-film" data-film-state="departure" aria-label="Opportunity mission film">
+        <div class="mission-film-stage" aria-hidden="true">
+          <span class="film-mars"></span><span class="film-orbit film-orbit-one"></span><span class="film-orbit film-orbit-two"></span><span class="film-signal-pulse"></span><span class="film-scanline"></span>
+        </div>
+        <div class="mission-film-copy">
+          <p class="eyebrow">Mission film · corrected local traverse</p>
+          <span class="film-truth-label" id="opportunity-film-truth">Historical record</span>
+          <p class="mission-film-status" id="opportunity-film-status" aria-live="polite">The first record is a point of departure.</p>
+        </div>
+        <div class="mission-film-beats" role="list" aria-label="Opportunity film beats">
+          <article class="mission-film-beat is-active" data-opportunity-beat="departure" role="listitem" tabindex="0"><span>01</span><strong>Departure</strong><small>Sol 1 · site 0</small></article>
+          <article class="mission-film-beat" data-opportunity-beat="crossing" role="listitem" tabindex="0"><span>02</span><strong>Crossing</strong><small>Sol 2500 · relative shape</small></article>
+          <article class="mission-film-beat" data-opportunity-beat="last-frame" role="listitem" tabindex="0"><span>03</span><strong>Last frame</strong><small>Sol 5081 · record boundary</small></article>
+        </div>
+      </div>
+
+      <div class="opportunity-cinema">
+        <figure class="tracks-film">
+          <video id="opportunity-tracks-film" controls muted playsinline preload="metadata" poster="images/opportunity-last.jpg">
+            <source src="video/opportunity-long-tracks-720.m4v" type="video/mp4">
+            Your browser cannot play this NASA visualization. The verified traverse console remains available below.
+          </video>
+          <figcaption>
+            <span class="truth-chip" data-truth="scientific_visualization">Scientific visualization</span>
+            <p>Opportunity's Long Tracks on Crater Rim · NASA/JPL-Caltech</p>
+          </figcaption>
+        </figure>
+
+        <div class="opportunity-model" id="opportunity-model-stage">
+          <model-viewer
+            id="opportunity-model"
+            src="models/opportunity.glb"
+            poster="images/opportunity-last.jpg"
+            alt="Interactive three-dimensional visualization of NASA's Opportunity Mars rover"
+            camera-controls
+            auto-rotate
+            rotation-per-second="6deg"
+            touch-action="pan-y"
+            interaction-prompt="auto"
+            shadow-intensity="1.15"
+            exposure="0.82"
+            loading="lazy"
+            reveal="auto">
+            <div class="model-prompt" slot="poster">Load the interactive Opportunity model</div>
+          </model-viewer>
+          <div class="model-caption">
+            <span class="truth-chip" data-truth="scientific_visualization">Scientific visualization</span>
+            <p>Official NASA browse model · simplified geometry, not telemetry</p>
+          </div>
+        </div>
+      </div>
+
+      <article class="traverse-console" aria-labelledby="traverse-console-title">
+        <header class="traverse-console-header">
+          <div>
+            <p class="eyebrow">PDS corrected local traverse · MER-B</p>
+            <h3 id="traverse-console-title">The long road</h3>
+          </div>
+          <span class="traverse-sol" id="traverse-sol">Sol 1 / 5081</span>
+        </header>
+
+        <div class="traverse-summary" aria-label="Opportunity mission and product summary">
+          <div><strong>45.16 km</strong><span>NASA mission-end traverse</span></div>
+          <div><strong>21,104</strong><span>source product rows</span></div>
+          <div><strong>1,159</strong><span>shape-preserving vertices</span></div>
+          <div><strong>Sol 5081</strong><span>last row in this product</span></div>
+        </div>
+
+        <div class="traverse-workbench">
+          <div class="traverse-map-panel">
+            <div class="traverse-map-wrap">
+              <canvas id="opportunity-traverse" role="img" aria-label="Opportunity traverse drawn from corrected local PDS x and y positions"></canvas>
+              <div class="map-orientation" aria-hidden="true"><span>+Y</span><i></i></div>
+              <div class="map-scale" id="traverse-scale" aria-hidden="true"><i></i><span>5 km local scale</span></div>
+              <p class="map-frame-label">Corrected local X/Y frame · not latitude/longitude</p>
+            </div>
+            <div class="traverse-controls">
+              <button class="primary-action" id="play-traverse" type="button">Play the traverse</button>
+              <button class="secondary-action" id="reset-traverse" type="button">Reset</button>
+              <label for="traverse-slider">Move through mission time <output id="traverse-slider-output" for="traverse-slider">Sol 1</output></label>
+              <input id="traverse-slider" type="range" min="1" max="5081" value="1" aria-describedby="traverse-coordinate-warning">
+            </div>
+          </div>
+
+          <aside class="traverse-record" id="traverse-record" aria-live="polite">
+            <p class="traverse-record-kicker">Selected historical record</p>
+            <h4>Sol 1</h4>
+            <p>Site 0 · drive 0</p>
+            <dl>
+              <div><dt>Corrected local X</dt><dd>0.0 m</dd></div>
+              <div><dt>Corrected local Y</dt><dd>0.0 m</dd></div>
+            </dl>
+            <p id="traverse-coordinate-warning"><strong>Coordinate limit:</strong> these values support relative traverse shape. They are not geographic coordinates.</p>
+            <span class="truth-chip" data-truth="historical_record">Historical record</span>
+          </aside>
+        </div>
+      </article>
+
+      <div class="opportunity-evidence-grid">
+        <article class="prediction-card opportunity-prediction" aria-labelledby="opportunity-prediction-title">
+          <p class="eyebrow">Read the coordinate claim</p>
+          <h3 id="opportunity-prediction-title">What can this product support?</h3>
+          <div class="prediction-options opportunity-prediction-options" role="group" aria-labelledby="opportunity-prediction-title">
+            <button type="button" data-opportunity-answer="latitude">Exact latitude and longitude</button>
+            <button type="button" data-opportunity-answer="shape">Relative traverse shape and chronology</button>
+            <button type="button" data-opportunity-answer="power">Solar-array power telemetry</button>
+          </div>
+          <p class="prediction-feedback" id="opportunity-prediction-feedback" aria-live="polite">Choose the claim best supported by corrected local X/Y positions and site/drive records.</p>
+        </article>
+
+        <figure class="last-frame-exhibit">
+          <img src="images/opportunity-last.jpg" alt="Opportunity's dark, noisy and incomplete final full-frame image during the 2018 dust storm" loading="lazy">
+          <figcaption>
+            <span class="truth-chip" data-truth="historical_record">Historical photographic record</span>
+            <h3>A final frame—not a final quotation.</h3>
+            <p>The rover's last full image was dark, noisy and incomplete. “My battery is low and it's getting dark” was not a literal message sent by Opportunity.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <article class="opportunity-learning-rule">
+        <div>
+          <p class="eyebrow">Evidence notebook</p>
+          <h3>Save the boundary with the discovery.</h3>
+          <p>The product supports a historical local traverse. It does not establish planetary latitude/longitude or rover power telemetry.</p>
+        </div>
+        <button class="secondary-action" id="save-traverse-note" type="button">Save this evidence rule</button>
+        <span id="traverse-note-status" aria-live="polite">Stored only on this device.</span>
+      </article>
+
+      <section class="method-drawer opportunity-method" aria-labelledby="opportunity-method-toggle">
+        <button class="method-toggle" id="opportunity-method-toggle" type="button" aria-expanded="false" aria-controls="opportunity-method-content">Inspect product, transformation, mission context and sources</button>
+        <div class="method-drawer-grid" id="opportunity-method-content" hidden>
+          <div><h3>Historical product</h3><p>The source is the PDS Geosciences Node MER-B corrected traverse product <code>MERB_traverse_5130</code>: 21,104 rows through Sol 5081.</p></div>
+          <div><h3>Transformation</h3><p>Silent Atlas uses 1,159 original vertices selected by shape-preserving simplification. It does not move, interpolate or relabel the selected X/Y coordinates.</p></div>
+          <div><h3>Mission context</h3><p>NASA reported 45.16 kilometres driven at mission end. Opportunity last communicated June 10, 2018; NASA concluded recovery efforts in February 2019.</p></div>
+          <div><h3>Primary trail</h3><p><a href="https://an.rsl.wustl.edu/mera/AN/pages/mer/mer_traverse.htm" target="_blank" rel="noreferrer">PDS Geosciences traverse archive</a><br><a href="https://science.nasa.gov/mission/mer-opportunity/" target="_blank" rel="noreferrer">NASA Opportunity mission</a><br><a href="https://www.nasa.gov/image-article/opportunitys-final-traverse-map/" target="_blank" rel="noreferrer">NASA final traverse map</a><br><a href="https://science.nasa.gov/resource/opportunitys-last-message/" target="_blank" rel="noreferrer">NASA final image context</a></p></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="lunar-expedition" id="lunar-expedition" aria-labelledby="lunar-expedition-title">
+      <header class="section-heading lunar-heading">
+        <p class="eyebrow">Flagship investigation 04 · Moon · 1971</p>
+        <h2 id="lunar-expedition-title">Drive farther.<br>Look closer.</h2>
+        <p>Apollo 15 turned a landing site into a field-science landscape. Learn why mobility mattered through a continuous, playable expedition whose historical facts and simulated mechanics are never mixed.</p>
+      </header>
+
+      <div class="mission-film apollo-film" id="apollo-film" data-film-state="landing" aria-label="Apollo 15 mission film">
+        <div class="mission-film-stage" aria-hidden="true">
+          <span class="film-moon"></span><span class="film-orbit film-orbit-one"></span><span class="film-orbit film-orbit-two"></span><span class="film-signal-pulse"></span><span class="film-scanline"></span>
+        </div>
+        <div class="mission-film-copy">
+          <p class="eyebrow">Mission film · Hadley–Apennine</p>
+          <span class="film-truth-label" id="apollo-film-truth">Historical context</span>
+          <p class="mission-film-status" id="apollo-film-status" aria-live="polite">A landing site becomes a field.</p>
+        </div>
+        <div class="mission-film-beats" role="list" aria-label="Apollo 15 film beats">
+          <article class="mission-film-beat is-active" data-apollo-beat="landing" role="listitem" tabindex="0"><span>01</span><strong>Landing</strong><small>One site · many questions</small></article>
+          <article class="mission-film-beat" data-apollo-beat="mobility" role="listitem" tabindex="0"><span>02</span><strong>Mobility</strong><small>Three rover excursions</small></article>
+          <article class="mission-film-beat" data-apollo-beat="field" role="listitem" tabindex="0"><span>03</span><strong>Field</strong><small>Context becomes science</small></article>
+        </div>
+      </div>
+
+      <figure class="apollo-photo-exhibit">
+        <img src="images/apollo15.jpg" alt="Astronaut David Scott works beside the Apollo 15 Lunar Roving Vehicle near the edge of Hadley Rille" loading="lazy">
+        <div class="apollo-photo-shade" aria-hidden="true"></div>
+        <figcaption>
+          <div>
+            <span class="truth-chip" data-truth="historical_record">Historical photographic record</span>
+            <h3>A road where no road existed.</h3>
+            <p>David Scott at the Lunar Roving Vehicle near Hadley Rille during EVA 1. Photograph by James Irwin.</p>
+          </div>
+          <p class="apollo-photo-credit">NASA · AS15-85-11451</p>
+        </figcaption>
+      </figure>
+
+      <div class="apollo-history-strip" aria-label="Verified Apollo 15 historical record">
+        <div><strong>3</strong><span>rover excursions</span></div>
+        <div><strong>27.8 km</strong><span>total LRV travel</span></div>
+        <div><strong>3 h 02 m</strong><span>driving duration</span></div>
+        <div><strong>First</strong><span>LRV used on the Moon</span></div>
+      </div>
+
+      <article class="lunar-game" aria-labelledby="lunar-game-title">
+        <header class="lunar-game-header">
+          <div>
+            <p class="eyebrow">Interactive field lab</p>
+            <h3 id="lunar-game-title">Lunar Expedition</h3>
+          </div>
+          <div class="game-truth-block">
+            <span class="truth-chip" data-truth="simulation">Teaching simulation</span>
+            <p>Positions, slopes, speed, battery, clock, samples and score are designed for learning—not Apollo telemetry.</p>
+          </div>
+        </header>
+
+        <div class="lunar-game-layout">
+          <div class="lunar-drive-stage">
+            <canvas id="lunar-drive-canvas" width="1200" height="675" role="img" tabindex="0" aria-describedby="lunar-drive-description"></canvas>
+            <p class="sr-only" id="lunar-drive-description">A side-scrolling teaching simulation. Drive the artistic lunar rover to three science regions and scan while stopped. Historical context is also available through station buttons without timed controls.</p>
+            <div class="lunar-hud" aria-hidden="true">
+              <span id="lunar-hud-region">Falcon field base</span>
+              <span id="lunar-hud-distance">0.0 simulated km</span>
+            </div>
+            <div class="lunar-start-card" id="lunar-start-card">
+              <p>Three regions. One field plan.</p>
+              <h4>Can mobility create better science?</h4>
+              <p>Reach each beacon, stop inside the scan zone, and document why that region mattered to Apollo 15.</p>
+              <button class="primary-action" id="start-lunar-expedition" type="button">Begin expedition</button>
+            </div>
+          </div>
+
+          <aside class="lunar-mission-panel" aria-label="Simulation status and controls">
+            <div class="lunar-status-row">
+              <div><span>Field time</span><strong id="lunar-time">12:00</strong></div>
+              <div><span>Science regions</span><strong id="lunar-stations-total">0 / 3</strong></div>
+            </div>
+            <div class="resource-meter">
+              <label for="lunar-battery">Simulated battery <output id="lunar-battery-output">100%</output></label>
+              <progress id="lunar-battery" max="100" value="100">100%</progress>
+            </div>
+            <div class="drive-controls" aria-label="Rover controls">
+              <button type="button" data-lunar-control="left" aria-label="Drive left">←<span>Left</span></button>
+              <button type="button" data-lunar-control="brake" aria-label="Brake rover">■<span>Brake</span></button>
+              <button type="button" data-lunar-control="right" aria-label="Drive right">→<span>Right</span></button>
+            </div>
+            <button class="scan-action" id="scan-lunar-station" type="button" disabled>Scan this region</button>
+            <p class="control-hint">Keyboard: <kbd>A</kbd>/<kbd>←</kbd> and <kbd>D</kbd>/<kbd>→</kbd> drive · <kbd>S</kbd>/<kbd>↓</kbd> brake · <kbd>Space</kbd> scans.</p>
+            <button class="secondary-action" id="reset-lunar-expedition" type="button">Reset simulation</button>
+            <p class="lunar-live-status" id="lunar-live-status" aria-live="polite">Expedition ready. Start when you are comfortable.</p>
+          </aside>
+        </div>
+
+        <div class="science-stations" id="science-stations" aria-label="Apollo 15 regional science context">
+          <header>
+            <div><p class="eyebrow">Accessible station mode</p><h4>Explore without timed driving</h4></div>
+            <p>These buttons reveal the same verified regional context and count as a completed observation.</p>
+          </header>
+          <div class="science-station-grid" id="science-station-grid"></div>
+        </div>
+
+        <div class="lunar-debrief" id="lunar-debrief" aria-live="polite" hidden>
+          <div><p class="eyebrow">Field debrief</p><h4>Mobility multiplied context.</h4></div>
+          <p>You connected three regional questions instead of treating the landing point as the whole landscape. That is the central historical lesson of Apollo 15’s rover—not the simulated score.</p>
+          <strong id="lunar-score">Field score 0</strong>
+        </div>
+      </article>
+
+      <div class="apollo-learning-grid">
+        <article class="apollo-evidence-note">
+          <p class="eyebrow">Evidence notebook</p>
+          <h3>Save the boundary with the lesson.</h3>
+          <p>Apollo 15’s regional objectives and mission totals are historical records. This game’s route, resource gauges and station positions are an instructional model.</p>
+          <button class="secondary-action" id="save-apollo-note" type="button">Save this evidence rule</button>
+          <span id="apollo-note-status" aria-live="polite">Stored only on this device.</span>
+        </article>
+        <article class="apollo-data-limit">
+          <span class="truth-chip" data-truth="interpretation">Source boundary</span>
+          <h3>No invented traverse.</h3>
+          <p>The interface does not claim its landscape or route reproduces the astronauts’ driven path. A verified historical traverse dataset was not bundled for this release, so the fallback is visibly educational.</p>
+        </article>
+      </div>
+
+      <section class="method-drawer apollo-method" aria-labelledby="apollo-method-toggle">
+        <button class="method-toggle" id="apollo-method-toggle" type="button" aria-expanded="false" aria-controls="apollo-method-content">Inspect the photograph, historical facts, simulation boundary and sources</button>
+        <div class="method-drawer-grid" id="apollo-method-content" hidden>
+          <div><h3>Historical record</h3><p>NASA records three Apollo 15 rover excursions and 27.8 km of total travel, with 3 hours 2 minutes of driving.</p></div>
+          <div><h3>Science context</h3><p>NASA SP-289 identifies the mare plain, Hadley Rille and the Apennine Front as the three major regional geologic objectives.</p></div>
+          <div><h3>Simulation policy</h3><p>The playable route is a teaching model. It intentionally avoids invented historical coordinates, telemetry, sample numbers and learner-test claims.</p></div>
+          <div><h3>Primary trail</h3><p><a href="https://www.nasa.gov/mission/apollo-15/" target="_blank" rel="noreferrer">NASA Apollo 15 mission</a><br><a href="https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html" target="_blank" rel="noreferrer">NASA NSSDCA Lunar Roving Vehicle</a><br><a href="https://www.nasa.gov/wp-content/uploads/static/history/alsj/a15/as15psr.pdf" target="_blank" rel="noreferrer">Apollo 15 Preliminary Science Report</a><br><a href="https://images.nasa.gov/details-as15-85-11451" target="_blank" rel="noreferrer">NASA image AS15-85-11451</a></p></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="atlas" id="atlas" aria-labelledby="atlas-title">
+      <header class="section-heading atlas-heading">
+        <p class="eyebrow">Connected archive</p>
+        <h2 id="atlas-title">Everything leads somewhere</h2>
+        <p>Select a mission, machine or world. The explorer reveals documented relationships instead of sending you into disconnected pages.</p>
+      </header>
+
+      <div class="atlas-layout">
+        <div class="atlas-tabs" role="tablist" aria-label="Atlas collections">
+          <button role="tab" id="tab-missions" aria-controls="panel-missions" aria-selected="true" data-collection="missions">Missions</button>
+          <button role="tab" id="tab-vehicles" aria-controls="panel-missions" aria-selected="false" data-collection="vehicles" tabindex="-1">Machines</button>
+          <button role="tab" id="tab-worlds" aria-controls="panel-missions" aria-selected="false" data-collection="worlds" tabindex="-1">Worlds</button>
+        </div>
+        <div class="atlas-panel" id="panel-missions" role="tabpanel" aria-labelledby="tab-missions">
+          <label class="select-label" for="atlas-select">Choose an object</label>
+          <div class="select-wrap"><select id="atlas-select"></select></div>
+          <article class="atlas-object" id="atlas-object" tabindex="-1"></article>
+        </div>
+      </div>
+      <div class="atlas-orbits" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+    </section>
+
+    <section class="mission-control-lab" id="mission-control-lab" aria-labelledby="mission-control-title">
+      <header class="section-heading mission-control-heading">
+        <p class="eyebrow">Mission Control Lab</p>
+        <h2 id="mission-control-title">Follow the evidence in motion.</h2>
+        <p>A source-grounded traverse view inspired by mission operations rooms. Coordinates remain in their documented frame; no local path is presented as a planetary latitude or longitude.</p>
+      </header>
+      <div class="mission-control-grid">
+        <article class="mission-map-card">
+          <div class="mission-map-toolbar">
+            <div>
+              <span class="truth-chip" data-truth="historical_record">Historical record</span>
+              <span class="truth-chip" data-truth="scientific_visualization">Derived display</span>
+            </div>
+            <label class="select-label" for="mission-map-select">Record
+              <select id="mission-map-select">
+                <option value="opportunity">Opportunity traverse</option>
+                <option value="insight">InSight seismology</option>
+              </select>
+            </label>
+          </div>
+          <div class="mission-map-stage">
+            <canvas id="mission-control-map" aria-label="Source-grounded mission map"></canvas>
+            <div class="mission-map-crosshair" aria-hidden="true"></div>
+            <p id="mission-map-status" class="mission-map-status" role="status">Loading mission record…</p>
+          </div>
+          <label class="mission-timeline" for="mission-time-slider"><span id="mission-time-label">Traverse position</span><input id="mission-time-slider" type="range" min="0" max="100" value="100"><output id="mission-time-value">100%</output></label>
+        </article>
+        <aside class="mission-evidence-card" aria-labelledby="mission-evidence-title">
+          <p class="eyebrow">Evidence console</p>
+          <h3 id="mission-evidence-title">What this view can claim</h3>
+          <dl class="mission-readout">
+            <div><dt>Record</dt><dd id="mission-readout-record">—</dd></div>
+            <div><dt>Coverage</dt><dd id="mission-readout-coverage">—</dd></div>
+            <div><dt>Coordinate frame</dt><dd id="mission-readout-frame">—</dd></div>
+            <div><dt>Source</dt><dd><a id="mission-readout-source" href="#" target="_blank" rel="noreferrer">Open source record</a></dd></div>
+          </dl>
+          <p id="mission-readout-boundary" class="mission-boundary">This panel will identify the record type before any interpretation is shown.</p>
+          <div class="mission-prediction" aria-labelledby="mission-prediction-title">
+            <p class="eyebrow">Predict before revealing</p>
+            <h4 id="mission-prediction-title">Which labeled arrival comes first?</h4>
+            <div class="mission-prediction-options" role="group" aria-label="Choose a predicted first arrival">
+              <button type="button" data-mission-prediction="P">P phase</button>
+              <button type="button" data-mission-prediction="S">S phase</button>
+              <button type="button" data-mission-prediction="R1">R1 phase</button>
+            </div>
+            <p id="mission-prediction-feedback" class="mission-prediction-feedback" role="status">Choose a prediction to compare with the verified phase picks.</p>
+          </div>
+          <button class="method-toggle" type="button" aria-expanded="false" aria-controls="mission-method">How to read this</button>
+          <div class="method-drawer-grid" id="mission-method" hidden><p>Historical records preserve what was documented. Derived display series rescale or render those records for inspection. A procedural or predictive layer would be labeled separately and never presented as raw telemetry.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="learning-hub" id="learning-hub" aria-labelledby="learning-hub-title">
+      <header class="section-heading learning-heading">
+        <p class="eyebrow">Your evidence room</p>
+        <h2 id="learning-hub-title">Keep the wonder.<br>Test the claim.</h2>
+        <p>Bring observations from every investigation into one private notebook, see which evidence practices you have completed, and take a source-grounded assessment.</p>
+      </header>
+
+      <div class="learning-dashboard">
+        <article class="learning-progress" aria-labelledby="learning-progress-title">
+          <div class="learning-card-header">
+            <div>
+              <p class="eyebrow">Local progress</p>
+              <h3 id="learning-progress-title">Investigation passport</h3>
+            </div>
+            <strong id="achievement-total">0 / 7</strong>
+          </div>
+          <div class="achievement-grid" id="achievement-grid" aria-live="polite"></div>
+          <p class="privacy-note">Progress stays in this browser. No learner result is transmitted or presented as research.</p>
+        </article>
+
+        <article class="notebook-vault" aria-labelledby="notebook-vault-title">
+          <div class="learning-card-header">
+            <div>
+              <p class="eyebrow">Evidence notebook</p>
+              <h3 id="notebook-vault-title">Your saved observations</h3>
+            </div>
+            <span id="notebook-total">0 notes</span>
+          </div>
+          <div class="notebook-list" id="notebook-list" aria-live="polite">
+            <p class="notebook-empty">Save an observation or evidence rule in any investigation to see it here.</p>
+          </div>
+          <button class="secondary-action" id="export-notebook" type="button">Export notebook as JSON</button>
+          <span id="export-status" aria-live="polite"></span>
+        </article>
+      </div>
+
+      <form class="evidence-assessment" id="evidence-assessment" aria-labelledby="assessment-title">
+        <header>
+          <p class="eyebrow">Six-claim assessment</p>
+          <h3 id="assessment-title">What does the evidence actually support?</h3>
+          <p>Answer every question. Feedback cites the same boundaries used by the investigations; the score is stored only on this device.</p>
+        </header>
+        <div class="assessment-grid">
+          <fieldset data-question="sonification">
+            <legend>1. What is the S1222a audio?</legend>
+            <label><input type="radio" name="sonification" value="microphone"> Sound recorded by a microphone on Mars</label>
+            <label><input type="radio" name="sonification" value="transformed"> A 50× sonification of a derived seismic series</label>
+            <p class="assessment-feedback" aria-live="polite"></p>
+          </fieldset>
+          <fieldset data-question="flightlog">
+            <legend>2. What can NASA's Ingenuity flight log support?</legend>
+            <label><input type="radio" name="flightlog" value="route"> A precise coordinate route for all 72 flights</label>
+            <label><input type="radio" name="flightlog" value="metrics"> Flight metrics, sols, dates and listed airfields</label>
+            <p class="assessment-feedback" aria-live="polite"></p>
+          </fieldset>
+          <fieldset data-question="traverse">
+            <legend>3. What do Opportunity's corrected local X/Y values support?</legend>
+            <label><input type="radio" name="traverse" value="geographic"> Exact planetary latitude and longitude</label>
+            <label><input type="radio" name="traverse" value="relative"> Relative traverse shape and chronology</label>
+            <p class="assessment-feedback" aria-live="polite"></p>
+          </fieldset>
+          <fieldset data-question="model">
+            <legend>4. How should the interactive spacecraft models be classified?</legend>
+            <label><input type="radio" name="model" value="telemetry"> Authentic telemetry</label>
+            <label><input type="radio" name="model" value="visualization"> Scientific visualization</label>
+            <p class="assessment-feedback" aria-live="polite"></p>
+          </fieldset>
+          <fieldset data-question="future">
+            <legend>5. How should a stated future mission goal be labeled?</legend>
+            <label><input type="radio" name="future" value="record"> Completed historical record</label>
+            <label><input type="radio" name="future" value="target"> Plan or target</label>
+            <p class="assessment-feedback" aria-live="polite"></p>
+          </fieldset>
+          <fieldset data-question="apolloSimulation">
+            <legend>6. What does the Lunar Expedition route represent?</legend>
+            <label><input type="radio" name="apolloSimulation" value="telemetry"> The astronauts’ measured historical traverse</label>
+            <label><input type="radio" name="apolloSimulation" value="teaching"> A teaching simulation using documented regional context</label>
+            <p class="assessment-feedback" aria-live="polite"></p>
+          </fieldset>
+        </div>
+        <div class="assessment-actions">
+          <button class="primary-action" type="submit">Check all six claims</button>
+          <button class="secondary-action" id="reset-assessment" type="button">Reset answers</button>
+          <output id="assessment-score" aria-live="polite">Not yet assessed</output>
+        </div>
+      </form>
+    </section>
+
+    <section class="method" id="method" aria-labelledby="method-title">
+      <div class="method-lead">
+        <p class="eyebrow">How to trust what you see</p>
+        <h2 id="method-title">Beauty with receipts.</h2>
+        <p>Silent Atlas treats provenance as part of the experience—not a disclaimer hidden in the footer.</p>
+      </div>
+      <ol class="method-grid">
+        <li><span>01</span><h3>Claim</h3><p>A clear statement, scoped to what the record actually establishes.</p></li>
+        <li><span>02</span><h3>Evidence</h3><p>A mission archive, instrument product, historical record or visibly classified testimony.</p></li>
+        <li><span>03</span><h3>Transformation</h3><p>Every color, sound, interpolation and simulation assumption remains inspectable.</p></li>
+        <li><span>04</span><h3>Uncertainty</h3><p>What is unknown stays unknown. Plans never masquerade as achievements.</p></li>
+      </ol>
+    </section>
+
+    <section class="handoff" aria-labelledby="handoff-title">
+      <p class="eyebrow">The connected universe</p>
+      <h2 id="handoff-title">One signal opened.<br>More worlds are waiting.</h2>
+      <p>The historical spine, evidence graph and four flagship investigations now share one continuous experience—from a verified Mars signal and 72-flight record to Opportunity’s traverse and Apollo 15 field science.</p>
+      <a class="primary-action" href="#top">Return to the beginning</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Silent Atlas · Space Center</p>
+    <p>Development release 0.18.5 · Sources, scale and limitations visible throughout</p>
+  </footer>
+
+  <dialog class="evidence-dialog" id="evidence-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Close investigation">Close</button>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <form method="dialog" class="search-bar">
+      <label for="search-input" id="search-title">Search the connected archive</label>
+      <input id="search-input" type="search" autocomplete="off" placeholder="Try Apollo, Mars, SpaceX, telescope…">
+      <button value="cancel" aria-label="Close search">Close</button>
+    </form>
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+
+  <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
+    <span class="loading-mark" aria-hidden="true"></span>
+    <p>Connecting the archive</p>
+  </div>
+  <noscript><p class="noscript">Silent Atlas requires JavaScript to connect the historical evidence graph. All source data remains available in the project data directory.</p></noscript>
+</body>
+</html>
