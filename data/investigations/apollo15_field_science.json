@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "investigationId": "apollo15_field_science",
+  "recordType": "historical-context-plus-teaching-simulation",
+  "title": "Apollo 15 Lunar Field Science Expedition",
+  "historicalRecord": {
+    "mission": "Apollo 15",
+    "year": 1971,
+    "landingRegion": "Hadley-Apennine",
+    "crewOnSurface": ["David R. Scott", "James B. Irwin"],
+    "vehicle": "Lunar Roving Vehicle",
+    "firstUse": "First Apollo mission to use a Lunar Roving Vehicle on the Moon",
+    "excursions": 3,
+    "totalDistanceKm": 27.8,
+    "drivingDuration": "3 hours 2 minutes",
+    "geologyObjectives": ["mare plain", "Hadley Rille", "Apennine Front"],
+    "sourceIds": [
+      "nasa_apollo_15_mission",
+      "nasa_nssdca_lunar_roving_vehicle",
+      "nasa_apollo_15_preliminary_science_report",
+      "nasa_apollo_surface_journal"
+    ]
+  },
+  "photograph": {
+    "path": "images/apollo15.jpg",
+    "identifier": "AS15-85-11451",
+    "sha256": "80bebd87ca464ed314ad8e848d5d14239fd533c46d2a28a8950a613125ca6564",
+    "credit": "NASA",
+    "caption": "David Scott works at the Lunar Roving Vehicle near the edge of Hadley Rille during Apollo 15 EVA 1; photographed by James Irwin from the flank of St. George Crater.",
+    "sourceIds": ["nasa_apollo_15_mission", "nasa_apollo_15_image_as15_85_11451"]
+  },
+  "simulation": {
+    "truthType": "simulation",
+    "disclosure": "This is a teaching simulation, not a reconstruction of Apollo 15's route. Horizontal positions, slopes, speed, battery, mission clock, sample points and scores are designed for learning and are not NASA telemetry.",
+    "worldWidth": 3600,
+    "startX": 140,
+    "batteryStart": 100,
+    "fieldTimeStartSeconds": 720,
+    "stations": [
+      {
+        "id": "mare",
+        "label": "Mare plain",
+        "x": 760,
+        "color": "#9df0c8",
+        "historicalContext": "The Apollo 15 geology team identified the mare plain as one of three major regional investigation objectives.",
+        "learningPrompt": "Observe how mobility lets a crew compare material across a broad plain instead of only beside the lander."
+      },
+      {
+        "id": "front",
+        "label": "Apennine Front",
+        "x": 1900,
+        "color": "#ffc778",
+        "historicalContext": "The Apennine Front along Hadley Delta was one of the mission's three major geologic investigation objectives.",
+        "learningPrompt": "Notice the trade-off: reaching more distant terrain consumes time and vehicle energy but expands the field context."
+      },
+      {
+        "id": "rille",
+        "label": "Hadley Rille",
+        "x": 3160,
+        "color": "#7ae6ff",
+        "historicalContext": "Hadley Rille was a major Apollo 15 geologic objective because its exposed cross-section offered a view into subsurface layering.",
+        "learningPrompt": "Compare an exposed cross-section with the plain: different landforms can answer different geologic questions."
+      }
+    ],
+    "accessibilityAlternative": "Station buttons provide the same scientific context without timed driving or precision controls."
+  }
+}
