@@ -1,0 +1,28 @@
+{
+  "name": "silent-atlas-space-center",
+  "version": "0.18.5",
+  "private": true,
+  "type": "module",
+  "description": "A cinematic, source-grounded digital space center",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "test": "node scripts/verify-foundation.mjs && node scripts/run-tests.mjs",
+    "serve": "node scripts/serve.mjs",
+    "qa:apollo15": "node scripts/capture-apollo15.mjs",
+    "qa:space-center": "node scripts/capture-space-center.mjs",
+    "qa:surfaces": "node scripts/surface-audit.mjs",
+    "qa:accessibility": "node scripts/accessibility-audit.mjs",
+    "qa:performance": "node scripts/performance-audit.mjs",
+    "bake:orbits": "node scripts/bake-orbit-data.mjs",
+    "bake:launches": "node scripts/bake-launch-data.mjs",
+    "bake:deep-sky": "node scripts/bake-deep-sky-assets.mjs"
+  },
+  "dependencies": {
+    "astronomy-engine": "^2.1.19",
+    "satellite.js": "^7.2.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

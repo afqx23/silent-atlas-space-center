@@ -1,0 +1,35 @@
+# Dependencies and local caches
+node_modules/
+.npm/
+.cache/
+.parcel-cache/
+.vite/
+coverage/
+
+# Generated deployment output (rebuild with `npm run build`)
+dist/
+
+# Local-only QA artifacts and browser profiles
+playwright-report/
+test-results/
+.playwright/
+*.har
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+
+# Keep evidence reports and screenshots under outputs/ intentional, but keep
+# generated release archives out of the source repository.
+outputs/*.zip
+outputs/tmp/
+outputs/unpacked/
