@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "status": "curated_seed",
+  "organizations": [
+    {"id":"org_nasa","name":"National Aeronautics and Space Administration","kind":"civil_space_agency","country_or_scope":"United States","founded":"1958","source_ids":["nasa_history_books","nasa_mission_catalog"]},
+    {"id":"org_jpl","name":"Jet Propulsion Laboratory","kind":"federally_funded_research_center","country_or_scope":"United States","founded":"1936","parent_ids":["org_nasa","org_caltech"],"source_ids":["jpl_history","jpl_mission_catalog"]},
+    {"id":"org_caltech","name":"California Institute of Technology","kind":"university","country_or_scope":"United States","source_ids":["jpl_history"]},
+    {"id":"org_roscosmos","name":"State Space Corporation Roscosmos","kind":"state_space_corporation","country_or_scope":"Russian Federation","source_ids":["roscosmos_official","unoosa_space_object_index"]},
+    {"id":"org_soviet_space_program","name":"Soviet space program","kind":"historical_state_program","country_or_scope":"Soviet Union","active_range":"1955–1991","successor_ids":["org_roscosmos"],"source_ids":["nasa_history_books","nasa_nssdc_chronology"]},
+    {"id":"org_esa","name":"European Space Agency","kind":"intergovernmental_space_agency","country_or_scope":"Europe","founded":"1975","source_ids":["esa_science_missions","esa_planetary_science_archive"]},
+    {"id":"org_jaxa","name":"Japan Aerospace Exploration Agency","kind":"civil_space_agency","country_or_scope":"Japan","founded":"2003","source_ids":["jaxa_darts","unoosa_space_object_index"]},
+    {"id":"org_isro","name":"Indian Space Research Organisation","kind":"civil_space_agency","country_or_scope":"India","founded":"1969","source_ids":["isro_issdc","isro_pradan","unoosa_space_object_index"]},
+    {"id":"org_cnsa","name":"China National Space Administration","kind":"civil_space_agency","country_or_scope":"China","founded":"1993","source_ids":["cnsa_lunar_planetary_data","cnsa_data_policy","unoosa_space_object_index"]},
+    {"id":"org_unoosa","name":"United Nations Office for Outer Space Affairs","kind":"international_governance_office","country_or_scope":"United Nations","source_ids":["unoosa_space_object_index"]},
+    {"id":"org_usgs","name":"U.S. Geological Survey","kind":"science_agency","country_or_scope":"United States","source_ids":["usgs_astrogeology","usgs_planetary_nomenclature"]},
+    {"id":"org_stsci","name":"Space Telescope Science Institute","kind":"science_operations_institute","country_or_scope":"United States / international astronomy","source_ids":["stsci_mast"]},
+    {"id":"org_spdf","name":"Space Physics Data Facility","kind":"science_data_center","country_or_scope":"NASA Goddard","parent_ids":["org_nasa"],"source_ids":["nasa_cdaweb"]},
+    {"id":"org_pds","name":"Planetary Data System","kind":"distributed_science_archive","country_or_scope":"NASA","parent_ids":["org_nasa"],"source_ids":["nasa_pds"]},
+    {"id":"org_naif","name":"Navigation and Ancillary Information Facility","kind":"science_data_center","country_or_scope":"NASA JPL","parent_ids":["org_jpl"],"source_ids":["naif_spice"]},
+    {"id":"org_faa_ast","name":"FAA Office of Commercial Space Transportation","kind":"regulator","country_or_scope":"United States","source_ids":["faa_commercial_space"]},
+    {"id":"org_fcc_space","name":"FCC Space Bureau","kind":"regulator","country_or_scope":"United States","source_ids":["fcc_space_bureau"]},
+    {"id":"org_spacex","name":"Space Exploration Technologies Corp.","display_name":"SpaceX","kind":"commercial_operator","country_or_scope":"United States","founded":"2002","source_ids":["spacex_company_timeline","spacex_launch_archive","faa_commercial_space"]},
+    {"id":"org_blue_origin","name":"Blue Origin, LLC","kind":"commercial_operator","country_or_scope":"United States","founded":"2000","source_ids":["blue_origin_missions","faa_commercial_space"]},
+    {"id":"org_rocket_lab","name":"Rocket Lab","kind":"commercial_operator","country_or_scope":"United States / New Zealand","founded":"2006","source_ids":["rocket_lab_missions","faa_commercial_space"]},
+    {"id":"org_virgin_galactic","name":"Virgin Galactic","kind":"commercial_human_spaceflight_operator","country_or_scope":"United States","founded":"2004","source_ids":["virgin_galactic_flights","faa_commercial_space"]},
+    {"id":"org_boeing","name":"The Boeing Company","kind":"aerospace_contractor","country_or_scope":"United States","source_ids":["nasa_commercial_crew","nasa_oig_audits"]},
+    {"id":"org_smithsonian","name":"Smithsonian Institution","kind":"museum_and_research_institution","country_or_scope":"United States","source_ids":["smithsonian_open_access"]},
+    {"id":"org_iau","name":"International Astronomical Union","kind":"scientific_union","country_or_scope":"International","source_ids":["usgs_planetary_nomenclature","minor_planet_center"]}
+  ]
+}

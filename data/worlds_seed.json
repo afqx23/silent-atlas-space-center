@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "status": "identity_seed",
+  "coordinate_policy": "NAIF IDs identify bodies. Surface places must use body-fixed coordinates, reference frame, longitude convention and source product.",
+  "worlds": [
+    {"id":"world_sun","name":"Sun","kind":"star","naif_id":"10","parent_id":null,"source_ids":["jpl_horizons_api","naif_spice"]},
+    {"id":"world_mercury","name":"Mercury","kind":"planet","naif_id":"199","parent_id":"world_sun","source_ids":["jpl_horizons_api","nasa_pds"]},
+    {"id":"world_venus","name":"Venus","kind":"planet","naif_id":"299","parent_id":"world_sun","source_ids":["jpl_horizons_api","nasa_pds"]},
+    {"id":"world_earth","name":"Earth","kind":"planet","naif_id":"399","parent_id":"world_sun","source_ids":["jpl_horizons_api","nasa_earthdata_gibs"]},
+    {"id":"world_moon","name":"Moon","kind":"natural_satellite","naif_id":"301","parent_id":"world_earth","source_ids":["jpl_horizons_api","nasa_pds","usgs_astrogeology","usgs_planetary_nomenclature"]},
+    {"id":"world_mars","name":"Mars","kind":"planet","naif_id":"499","parent_id":"world_sun","source_ids":["jpl_horizons_api","nasa_pds","usgs_astrogeology","usgs_planetary_nomenclature"]},
+    {"id":"world_phobos","name":"Phobos","kind":"natural_satellite","naif_id":"401","parent_id":"world_mars","source_ids":["jpl_horizons_api","nasa_pds"]},
+    {"id":"world_deimos","name":"Deimos","kind":"natural_satellite","naif_id":"402","parent_id":"world_mars","source_ids":["jpl_horizons_api","nasa_pds"]},
+    {"id":"world_jupiter","name":"Jupiter","kind":"planet","naif_id":"599","parent_id":"world_sun","source_ids":["jpl_horizons_api","nasa_pds"]},
+    {"id":"world_io","name":"Io","kind":"natural_satellite","naif_id":"501","parent_id":"world_jupiter","source_ids":["jpl_horizons_api","nasa_pds","usgs_planetary_nomenclature"]},
+    {"id":"world_europa","name":"Europa","kind":"natural_satellite","naif_id":"502","parent_id":"world_jupiter","source_ids":["jpl_horizons_api","nasa_pds"]},
+    {"id":"world_ganymede","name":"Ganymede","kind":"natural_satellite","naif_id":"503","parent_id":"world_jupiter","source_ids":["jpl_horizons_api","nasa_pds"]},
+    {"id":"world_callisto","name":"Callisto","kind":"natural_satellite","naif_id":"504","parent_id":"world_jupiter","source_ids":["jpl_horizons_api","nasa_pds"]},
+    {"id":"world_saturn","name":"Saturn","kind":"planet","naif_id":"699","parent_id":"world_sun","source_ids":["jpl_horizons_api","nasa_pds"]},
+    {"id":"world_enceladus","name":"Enceladus","kind":"natural_satellite","naif_id":"602","parent_id":"world_saturn","source_ids":["jpl_horizons_api","nasa_pds"]},
+    {"id":"world_titan","name":"Titan","kind":"natural_satellite","naif_id":"606","parent_id":"world_saturn","source_ids":["jpl_horizons_api","nasa_pds","esa_planetary_science_archive"]},
+    {"id":"world_uranus","name":"Uranus","kind":"planet","naif_id":"799","parent_id":"world_sun","source_ids":["jpl_horizons_api","nasa_pds"]},
+    {"id":"world_neptune","name":"Neptune","kind":"planet","naif_id":"899","parent_id":"world_sun","source_ids":["jpl_horizons_api","nasa_pds"]},
+    {"id":"world_triton","name":"Triton","kind":"natural_satellite","naif_id":"801","parent_id":"world_neptune","source_ids":["jpl_horizons_api","nasa_pds"]},
+    {"id":"world_pluto","name":"Pluto","kind":"dwarf_planet","naif_id":"999","parent_id":"world_sun","source_ids":["jpl_horizons_api","nasa_pds"]}
+  ]
+}

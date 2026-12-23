@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-02",
+  "policy": "A source being registered does not authorize bulk copying or imply that every record is reviewed. Each lane must preserve query, retrieval date, version, units, rights and transformation history.",
+  "lanes": [
+    {
+      "id": "lane_historical_spine",
+      "priority": "P0",
+      "target": "250 reviewed events",
+      "current_seed_count": 64,
+      "source_ids": ["nasa_history_books", "nasa_nssdc_chronology", "nasa_apollo_flight_journal", "nasa_shuttle_archive", "unoosa_space_object_index"],
+      "acceptance": ["one official citation per event", "two independent records for disputed or consequential claims", "uncertainty recorded instead of invented precision", "failures and ethical context included"],
+      "status": "in_progress"
+    },
+    {
+      "id": "lane_mission_identity",
+      "priority": "P0",
+      "target": "100 major missions with cross-agency identifiers",
+      "current_seed_count": 28,
+      "source_ids": ["nasa_mission_catalog", "jpl_mission_catalog", "unoosa_space_object_index", "esa_science_missions", "jaxa_darts", "isro_issdc", "cnsa_lunar_planetary_data"],
+      "acceptance": ["operator and target links resolve", "launch and outcome are separate facts", "plans never appear as completed missions", "COSPAR/NORAD aliases retained when verified"],
+      "status": "in_progress"
+    },
+    {
+      "id": "lane_world_atlas",
+      "priority": "P0",
+      "target": "25 bodies with reviewed coordinate and map metadata",
+      "current_seed_count": 20,
+      "source_ids": ["jpl_horizons_api", "naif_spice", "nasa_pds", "usgs_astrogeology", "usgs_planetary_nomenclature"],
+      "acceptance": ["NAIF identity retained", "body-fixed frame named", "longitude convention recorded", "map projection and resolution visible", "ephemerides timestamped"],
+      "status": "in_progress"
+    },
+    {
+      "id": "lane_spacecraft_and_launchers",
+      "priority": "P0",
+      "target": "50 vehicles with versioned configuration records",
+      "current_seed_count": 29,
+      "source_ids": ["nasa_ntrs", "nasa_mission_catalog", "spacex_vehicle_guides", "nasa_shuttle_archive"],
+      "acceptance": ["vehicle family and flown configuration separated", "performance values tied to document version", "3D model identity and scale verified independently"],
+      "status": "in_progress"
+    },
+    {
+      "id": "lane_astrophysics_sky",
+      "priority": "P1",
+      "target": "multi-wavelength object and observation layer",
+      "source_ids": ["nasa_heasarc", "stsci_mast", "nasa_irsa", "chandra_data_archive", "esa_gaia_archive", "nasa_exoplanet_archive"],
+      "acceptance": ["observation and catalog object distinguished", "wavelength and instrument shown", "FITS-derived imagery labeled as scientific visualization", "data release pinned"],
+      "status": "source_ready"
+    },
+    {
+      "id": "lane_heliophysics_live",
+      "priority": "P1",
+      "target": "space-weather laboratory with reproducible snapshots",
+      "source_ids": ["nasa_cdaweb", "nasa_donki"],
+      "acceptance": ["raw measurement, analysis and forecast visibly distinct", "dataset variables and units retained", "live failure falls back to dated snapshots"],
+      "status": "source_ready"
+    },
+    {
+      "id": "lane_human_spaceflight_science",
+      "priority": "P1",
+      "target": "ISS experiment and space-biology investigation graph",
+      "source_ids": ["nasa_iss_research_explorer", "nasa_osdr"],
+      "acceptance": ["experiment objective not presented as result", "publication linked", "sample and human-data restrictions reviewed", "no medical conclusion inferred"],
+      "status": "source_ready"
+    },
+    {
+      "id": "lane_commercial_accountability",
+      "priority": "P0",
+      "target": "contracts, licenses, certifications, tests and outcomes linked to commercial-era claims",
+      "source_ids": ["faa_commercial_space", "fcc_space_bureau", "nasa_oig_audits", "gao_space_reports", "usaspending_api", "nasa_commercial_crew", "spacex_launch_archive"],
+      "acceptance": ["company statement classified as first-party", "regulatory authorization not equated with mission success", "award obligations and ceiling values distinguished", "audit evidence cutoff shown"],
+      "status": "source_ready"
+    },
+    {
+      "id": "lane_media_rights",
+      "priority": "P0",
+      "target": "rights-cleared media manifest for every bundled asset",
+      "source_ids": ["nasa_images_api", "smithsonian_open_access", "nasa_media_guidelines", "esa_media_terms"],
+      "acceptance": ["asset-level credit", "source URL and retrieval date", "third-party copyright checked", "generated assets explicitly labeled", "no logo endorsement implication"],
+      "status": "in_progress"
+    },
+    {
+      "id": "lane_live_operations",
+      "priority": "P2",
+      "target": "optional current-space dashboard",
+      "source_ids": ["jpl_dsn_now", "nasa_eonet", "space_track", "celestrak_gp"],
+      "acceptance": ["live and archival modes separate", "data age displayed", "credentials remain server-side", "visualization-only feeds not archived as telemetry"],
+      "status": "blocked_on_product_backend_and_credentials"
+    }
+  ]
+}

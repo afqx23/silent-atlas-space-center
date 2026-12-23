@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "eras": [
+    {
+      "id": "sky_before_spaceflight",
+      "order": 1,
+      "label": "The Sky Before Spaceflight",
+      "range": "Prehistory–1542",
+      "question": "How did observation turn the sky into a system humans could reason about?",
+      "experience": "A global observatory of calendars, maps, instruments and competing models.",
+      "caution": "Ancient dates and attributions often have uncertainty; display ranges and cultural context."
+    },
+    {
+      "id": "scientific_revolution",
+      "order": 2,
+      "label": "A Universe Governed by Laws",
+      "range": "1543–1897",
+      "question": "What changed when observation, mathematics and instruments challenged inherited cosmologies?",
+      "experience": "Interactive reconstructions of heliocentrism, telescopic observation, orbital laws and mechanics.",
+      "caution": "Separate original observations from later interpretation and modern visualization."
+    },
+    {
+      "id": "rocket_pioneers",
+      "order": 3,
+      "label": "Dreams Become Engineering",
+      "range": "1898–1944",
+      "question": "How did speculative spaceflight become experimental propulsion?",
+      "experience": "Equations, notebooks, test stands and the ethical dual-use history of rocketry.",
+      "caution": "Do not detach wartime rocket development from forced labor, warfare and human consequences."
+    },
+    {
+      "id": "space_age_begins",
+      "order": 4,
+      "label": "The Space Age Begins",
+      "range": "1945–1960",
+      "question": "How did Cold War competition create orbital capability?",
+      "experience": "A launch-room timeline connecting technology, policy, satellites and public reaction.",
+      "caution": "Represent Soviet, United States and international records without a single-national triumph narrative."
+    },
+    {
+      "id": "humans_and_moon",
+      "order": 5,
+      "label": "Humans and the Moon",
+      "range": "1961–1972",
+      "question": "What systems, risks and people made human spaceflight possible?",
+      "experience": "Mercury, Vostok, Gemini, Soyuz and Apollo as connected engineering investigations.",
+      "caution": "Include failures, near misses, ground teams and political context—not only iconic moments."
+    },
+    {
+      "id": "robots_and_stations",
+      "order": 6,
+      "label": "Robots, Stations and New Worlds",
+      "range": "1971–1990",
+      "question": "How did exploration become continuous, international and increasingly robotic?",
+      "experience": "Planetary flybys, landers, reusable orbiters and the first long-duration stations.",
+      "caution": "Mission status and findings must be linked to contemporaneous records and archived data."
+    },
+    {
+      "id": "international_orbit",
+      "order": 7,
+      "label": "An International Laboratory",
+      "range": "1991–2003",
+      "question": "How did partnership and continuous presence reshape human activity in orbit?",
+      "experience": "A living station assembled from modules, agreements, expeditions and experiments.",
+      "caution": "Distinguish political agreements, operational records and scientific outcomes."
+    },
+    {
+      "id": "planetary_renaissance",
+      "order": 8,
+      "label": "The Planetary Renaissance",
+      "range": "1997–2015",
+      "question": "How did better instruments and cheaper spacecraft reveal a more complex Solar System?",
+      "experience": "Rovers, orbiters, sample-return missions, space telescopes and open archives.",
+      "caution": "Scientific conclusions can evolve; retain paper and dataset versions."
+    },
+    {
+      "id": "commercial_reusability",
+      "order": 9,
+      "label": "Commercial Space and Reusability",
+      "range": "2002–2020",
+      "question": "What changed when private operators became launch and crew-transport providers?",
+      "experience": "Contracts, test failures, booster recovery, economics, regulation and human spaceflight.",
+      "caution": "Company statements are first-party claims; cross-check milestones with NASA, FAA and registration records."
+    },
+    {
+      "id": "multiplanetary_ambition",
+      "order": 10,
+      "label": "The Multiplanetary Ambition Era",
+      "range": "2019–present",
+      "question": "Which achievements are historical records, and which remain plans or aspirations?",
+      "experience": "A continuously updated field of lunar services, heavy reusable systems, private crews and global programs.",
+      "caution": "Never present schedules, renders, targets or executive statements as completed engineering achievements."
+    }
+  ]
+}

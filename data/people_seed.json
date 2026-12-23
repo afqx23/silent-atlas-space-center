@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "status": "curated_seed",
+  "people": [
+    {"id":"person_copernicus","name":"Nicolaus Copernicus","lifespan":"1473–1543","roles":["astronomer"],"era_ids":["scientific_revolution"],"event_ids":["copernicus_revolutions"],"source_ids":["nasa_early_astronomy"]},
+    {"id":"person_galileo","name":"Galileo Galilei","lifespan":"1564–1642","roles":["astronomer","physicist"],"era_ids":["scientific_revolution"],"event_ids":["galileo_telescope_observations"],"source_ids":["nasa_early_astronomy"]},
+    {"id":"person_kepler","name":"Johannes Kepler","lifespan":"1571–1630","roles":["astronomer","mathematician"],"era_ids":["scientific_revolution"],"event_ids":["kepler_planetary_laws"],"source_ids":["nasa_early_astronomy"]},
+    {"id":"person_newton","name":"Isaac Newton","lifespan":"1643–1727","roles":["physicist","mathematician"],"era_ids":["scientific_revolution"],"event_ids":["newton_principia"],"source_ids":["nasa_early_astronomy","nasa_rocket_history"]},
+    {"id":"person_tsiolkovsky","name":"Konstantin Tsiolkovsky","lifespan":"1857–1935","roles":["teacher","spaceflight theorist"],"era_ids":["rocket_pioneers"],"event_ids":["tsiolkovsky_rocket_equation"],"source_ids":["nasa_rocket_history","nasa_history_books"]},
+    {"id":"person_goddard","name":"Robert H. Goddard","lifespan":"1882–1945","roles":["physicist","rocket engineer"],"era_ids":["rocket_pioneers"],"event_ids":["goddard_liquid_rocket"],"source_ids":["nasa_rocket_history","nasa_history_books"]},
+    {"id":"person_korolev","name":"Sergei Korolev","lifespan":"1907–1966","roles":["rocket engineer","chief designer"],"era_ids":["space_age_begins","humans_and_moon"],"organization_ids":["org_soviet_space_program"],"source_ids":["nasa_history_books","nasa_nssdc_chronology"]},
+    {"id":"person_gagarin","name":"Yuri Gagarin","lifespan":"1934–1968","roles":["cosmonaut"],"era_ids":["humans_and_moon"],"organization_ids":["org_soviet_space_program"],"event_ids":["gagarin_first_human_orbit"],"source_ids":["nasa_history_books"]},
+    {"id":"person_tereshkova","name":"Valentina Tereshkova","born":"1937","roles":["cosmonaut"],"era_ids":["humans_and_moon"],"organization_ids":["org_soviet_space_program"],"event_ids":["tereshkova_first_woman"],"source_ids":["nasa_history_books"]},
+    {"id":"person_armstrong","name":"Neil A. Armstrong","lifespan":"1930–2012","roles":["astronaut","test pilot"],"era_ids":["humans_and_moon"],"organization_ids":["org_nasa"],"event_ids":["apollo_11_landing"],"source_ids":["nasa_apollo_flight_journal","nasa_apollo_surface_journal"]},
+    {"id":"person_aldrin","name":"Edwin E. “Buzz” Aldrin Jr.","born":"1930","roles":["astronaut"],"era_ids":["humans_and_moon"],"organization_ids":["org_nasa"],"event_ids":["apollo_11_landing"],"source_ids":["nasa_apollo_flight_journal","nasa_apollo_surface_journal"]},
+    {"id":"person_collins","name":"Michael Collins","lifespan":"1930–2021","roles":["astronaut"],"era_ids":["humans_and_moon"],"organization_ids":["org_nasa"],"event_ids":["apollo_11_landing"],"source_ids":["nasa_apollo_flight_journal"]},
+    {"id":"person_katherine_johnson","name":"Katherine Johnson","lifespan":"1918–2020","roles":["mathematician"],"era_ids":["humans_and_moon"],"organization_ids":["org_nasa"],"source_ids":["nasa_history_books","nasa_jsc_oral_histories"]},
+    {"id":"person_margaret_hamilton","name":"Margaret Hamilton","born":"1936","roles":["software engineer"],"era_ids":["humans_and_moon"],"organization_ids":["org_nasa"],"source_ids":["nasa_history_books","nasa_apollo_flight_journal"]},
+    {"id":"person_sally_ride","name":"Sally Ride","lifespan":"1951–2012","roles":["astronaut","physicist"],"era_ids":["robots_and_stations"],"organization_ids":["org_nasa"],"source_ids":["nasa_shuttle_archive"]},
+    {"id":"person_mae_jemison","name":"Mae Jemison","born":"1956","roles":["astronaut","physician"],"era_ids":["robots_and_stations"],"organization_ids":["org_nasa"],"source_ids":["nasa_shuttle_archive"]},
+    {"id":"person_kalpana_chawla","name":"Kalpana Chawla","lifespan":"1962–2003","roles":["astronaut","aerospace engineer"],"era_ids":["robots_and_stations"],"organization_ids":["org_nasa"],"source_ids":["nasa_shuttle_archive"]},
+    {"id":"person_carl_sagan","name":"Carl Sagan","lifespan":"1934–1996","roles":["planetary scientist","science communicator"],"era_ids":["planetary_renaissance"],"organization_ids":["org_nasa","org_jpl"],"source_ids":["nasa_history_books","jpl_mission_catalog"]},
+    {"id":"person_elon_musk","name":"Elon Musk","born":"1971","roles":["company founder","chief executive","chief engineer"],"era_ids":["commercial_reusability","multiplanetary_ambition"],"organization_ids":["org_spacex"],"event_ids":["spacex_founded","falcon_1_orbit","falcon_9_land_landing","crew_dragon_demo_2","starship_first_integrated_test"],"truth_scope":"Biographical details are limited to roles and milestones supported by first-party and government records.","source_ids":["spacex_company_timeline","faa_commercial_space","nasa_commercial_crew"]},
+    {"id":"person_jeff_bezos","name":"Jeff Bezos","born":"1964","roles":["company founder"],"era_ids":["commercial_reusability","multiplanetary_ambition"],"organization_ids":["org_blue_origin"],"source_ids":["blue_origin_missions","faa_commercial_space"]},
+    {"id":"person_peter_beck","name":"Peter Beck","born":"1977","roles":["company founder","rocket engineer"],"era_ids":["commercial_reusability"],"organization_ids":["org_rocket_lab"],"source_ids":["rocket_lab_missions","faa_commercial_space"]}
+  ]
+}

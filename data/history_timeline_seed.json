@@ -1,0 +1,587 @@
+{
+  "schema_version": "1.0.0",
+  "status": "research_seed_not_complete_catalog",
+  "retrieved_at": "2026-11-30",
+  "events": [
+    {
+      "id": "babylonian_planet_records",
+      "date": {"precision": "century", "display": "c. 700 BCE", "start": "-0700"},
+      "era_id": "sky_before_spaceflight",
+      "title": "Systematic planetary records",
+      "summary": "Babylonian observers compiled long-running records of stars and planetary motion that contributed to predictive astronomy.",
+      "truth_type": "historical_interpretation",
+      "source_ids": ["nasa_early_astronomy"],
+      "uncertainty_note": "Approximate date; present within its cultural and historiographic context."
+    },
+    {
+      "id": "copernicus_revolutions",
+      "date": {"precision": "year", "display": "1543", "start": "1543"},
+      "era_id": "scientific_revolution",
+      "title": "Copernicus publishes a heliocentric mathematical model",
+      "summary": "De revolutionibus orbium coelestium presented a mathematical system in which Earth moves around the Sun.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_early_astronomy"]
+    },
+    {
+      "id": "galileo_telescope_observations",
+      "date": {"precision": "year", "display": "1609–1610", "start": "1609", "end": "1610"},
+      "era_id": "scientific_revolution",
+      "title": "Telescopic observations challenge the fixed heavens",
+      "summary": "Galileo's observations of the Moon, Jupiter's satellites and the phases of Venus supplied powerful evidence against a simple Earth-centered cosmos.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_early_astronomy"]
+    },
+    {
+      "id": "kepler_planetary_laws",
+      "date": {"precision": "range", "display": "1609–1619", "start": "1609", "end": "1619"},
+      "era_id": "scientific_revolution",
+      "title": "Kepler describes planetary motion mathematically",
+      "summary": "Kepler's three laws replaced perfect circular motion with a predictive description based on elliptical orbits and changing orbital speed.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_early_astronomy"]
+    },
+    {
+      "id": "newton_principia",
+      "date": {"precision": "year", "display": "1687", "start": "1687"},
+      "era_id": "scientific_revolution",
+      "title": "Newton unifies terrestrial and celestial mechanics",
+      "summary": "Newton's laws of motion and universal gravitation supplied the physical framework later used to explain and design spaceflight.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_rocket_history", "nasa_early_astronomy"]
+    },
+    {
+      "id": "tsiolkovsky_rocket_equation",
+      "date": {"precision": "year", "display": "1903", "start": "1903"},
+      "era_id": "rocket_pioneers",
+      "title": "Tsiolkovsky publishes a mathematical path to spaceflight",
+      "summary": "Konstantin Tsiolkovsky described rocket-propelled space exploration and the relationship among exhaust velocity, mass and achievable velocity.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_rocket_history"]
+    },
+    {
+      "id": "goddard_liquid_rocket",
+      "date": {"precision": "day", "display": "16 March 1926", "start": "1926-03-16"},
+      "era_id": "rocket_pioneers",
+      "title": "Goddard launches a liquid-fueled rocket",
+      "summary": "Robert Goddard conducted a successful liquid-propellant rocket flight in Auburn, Massachusetts.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_rocket_history", "nasa_ntrs"]
+    },
+    {
+      "id": "jpl_rocket_motor_test",
+      "date": {"precision": "day", "display": "31 October 1936", "start": "1936-10-31"},
+      "era_id": "rocket_pioneers",
+      "title": "The group that became JPL tests a rocket motor",
+      "summary": "Caltech experimenters tested an alcohol-fueled rocket motor in the Arroyo Seco, an origin point in JPL's institutional history.",
+      "truth_type": "historical_record",
+      "source_ids": ["jpl_history"]
+    },
+    {
+      "id": "sputnik_1",
+      "date": {"precision": "day", "display": "4 October 1957", "start": "1957-10-04"},
+      "era_id": "space_age_begins",
+      "title": "Sputnik 1 begins the orbital Space Age",
+      "summary": "The Soviet Union placed the first artificial satellite into Earth orbit.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_nssdc_chronology", "unoosa_space_object_index"]
+    },
+    {
+      "id": "nasa_established",
+      "date": {"precision": "day", "display": "1 October 1958", "start": "1958-10-01"},
+      "era_id": "space_age_begins",
+      "title": "NASA begins operations",
+      "summary": "The National Aeronautics and Space Administration began operations following the National Aeronautics and Space Act of 1958.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_history_policy_documents", "nasa_history_books"]
+    },
+    {
+      "id": "gagarin_first_human_orbit",
+      "date": {"precision": "day", "display": "12 April 1961", "start": "1961-04-12"},
+      "era_id": "humans_and_moon",
+      "title": "Yuri Gagarin becomes the first human in space",
+      "summary": "Vostok 1 carried Yuri Gagarin on one orbit of Earth.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_history_books", "unoosa_space_object_index"]
+    },
+    {
+      "id": "tereshkova_first_woman",
+      "date": {"precision": "day", "display": "16 June 1963", "start": "1963-06-16"},
+      "era_id": "humans_and_moon",
+      "title": "Valentina Tereshkova becomes the first woman in space",
+      "summary": "Vostok 6 carried Valentina Tereshkova into Earth orbit.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_history_books", "unoosa_space_object_index"]
+    },
+    {
+      "id": "apollo_11_landing",
+      "date": {"precision": "day", "display": "20 July 1969", "start": "1969-07-20"},
+      "era_id": "humans_and_moon",
+      "title": "Apollo 11 lands humans on the Moon",
+      "summary": "Neil Armstrong and Edwin 'Buzz' Aldrin landed in Mare Tranquillitatis while Michael Collins remained in lunar orbit.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_history_books", "nasa_jsc_oral_histories", "nasa_nssdc_chronology"]
+    },
+    {
+      "id": "salyut_1",
+      "date": {"precision": "day", "display": "19 April 1971", "start": "1971-04-19"},
+      "era_id": "robots_and_stations",
+      "title": "Salyut 1 becomes the first space station",
+      "summary": "The Soviet Union launched the first orbital station designed for crewed occupation.",
+      "truth_type": "historical_record",
+      "source_ids": ["unoosa_space_object_index", "nasa_history_books"]
+    },
+    {
+      "id": "mariner_9_mars_orbit",
+      "date": {"precision": "day", "display": "14 November 1971", "start": "1971-11-14"},
+      "era_id": "robots_and_stations",
+      "title": "Mariner 9 enters orbit around Mars",
+      "summary": "Mariner 9 became the first spacecraft to orbit another planet and mapped a transformed view of Mars after a global dust storm subsided.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_nssdc_chronology", "jpl_mission_catalog", "nasa_pds"]
+    },
+    {
+      "id": "viking_1_mars_landing",
+      "date": {"precision": "day", "display": "20 July 1976", "start": "1976-07-20"},
+      "era_id": "robots_and_stations",
+      "title": "Viking 1 lands on Mars",
+      "summary": "Viking 1 returned long-duration surface observations and biology experiment results from Chryse Planitia.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_nssdc_chronology", "jpl_mission_catalog", "nasa_pds"]
+    },
+    {
+      "id": "voyager_2_neptune",
+      "date": {"precision": "day", "display": "25 August 1989", "start": "1989-08-25"},
+      "era_id": "robots_and_stations",
+      "title": "Voyager 2 encounters Neptune",
+      "summary": "Voyager 2 completed the first and, to date, only close spacecraft reconnaissance of Neptune.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_nssdc_chronology", "jpl_mission_catalog", "nasa_pds"]
+    },
+    {
+      "id": "sts_1",
+      "date": {"precision": "day", "display": "12 April 1981", "start": "1981-04-12"},
+      "era_id": "robots_and_stations",
+      "title": "The first Space Shuttle mission launches",
+      "summary": "Columbia launched on STS-1, beginning the operational history of the partially reusable Space Transportation System.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_history_books", "nasa_jsc_oral_histories", "nasa_mission_catalog"]
+    },
+    {
+      "id": "hubble_launch",
+      "date": {"precision": "day", "display": "24 April 1990", "start": "1990-04-24"},
+      "era_id": "international_orbit",
+      "title": "Hubble Space Telescope launches",
+      "summary": "STS-31 deployed the Hubble Space Telescope, later serviced repeatedly by Shuttle crews.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_mission_catalog", "nasa_history_books", "nasa_ntrs"]
+    },
+    {
+      "id": "mars_pathfinder_sojourner",
+      "date": {"precision": "day", "display": "4 July 1997", "start": "1997-07-04"},
+      "era_id": "planetary_renaissance",
+      "title": "Mars Pathfinder delivers Sojourner",
+      "summary": "Pathfinder landed in Ares Vallis and deployed Sojourner, the first rover to operate on Mars.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_nssdc_chronology", "jpl_mission_catalog", "nasa_pds"]
+    },
+    {
+      "id": "iss_first_module",
+      "date": {"precision": "day", "display": "20 November 1998", "start": "1998-11-20"},
+      "era_id": "international_orbit",
+      "title": "International Space Station assembly begins in orbit",
+      "summary": "The launch of Zarya began on-orbit assembly of the International Space Station.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_mission_catalog", "unoosa_space_object_index", "nasa_history_books"]
+    },
+    {
+      "id": "iss_expedition_1",
+      "date": {"precision": "day", "display": "2 November 2000", "start": "2000-11-02"},
+      "era_id": "international_orbit",
+      "title": "Expedition 1 begins continuous human occupation of the ISS",
+      "summary": "The first resident crew arrived, beginning continuous crewed operation of the station.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_mission_catalog", "nasa_history_books"]
+    },
+    {
+      "id": "spacex_founded",
+      "date": {"precision": "year", "display": "2002", "start": "2002"},
+      "era_id": "commercial_reusability",
+      "title": "SpaceX is founded",
+      "summary": "Space Exploration Technologies Corp. was founded by Elon Musk, becoming a central actor in the later commercial launch and crew-transport era.",
+      "truth_type": "historical_record",
+      "source_ids": ["spacex_company_timeline", "nasa_commercial_crew"],
+      "evidence_note": "Company history is cross-referenced against NASA program records for later program milestones."
+    },
+    {
+      "id": "falcon_1_orbit",
+      "date": {"precision": "day", "display": "28 September 2008", "start": "2008-09-28"},
+      "era_id": "commercial_reusability",
+      "title": "Falcon 1 reaches orbit",
+      "summary": "Falcon 1 became the first privately developed liquid-fueled launch vehicle to reach Earth orbit.",
+      "truth_type": "historical_record",
+      "source_ids": ["spacex_company_timeline", "faa_commercial_space", "unoosa_space_object_index"]
+    },
+    {
+      "id": "falcon_9_first_flight",
+      "date": {"precision": "day", "display": "4 June 2010", "start": "2010-06-04"},
+      "era_id": "commercial_reusability",
+      "title": "Falcon 9 completes its first flight",
+      "summary": "The first Falcon 9 launch began the operational history of SpaceX's two-stage orbital vehicle.",
+      "truth_type": "historical_record",
+      "source_ids": ["spacex_launch_archive", "faa_commercial_space", "unoosa_space_object_index"]
+    },
+    {
+      "id": "dragon_iss_2012",
+      "date": {"precision": "day", "display": "25 May 2012", "start": "2012-05-25"},
+      "era_id": "commercial_reusability",
+      "title": "Dragon reaches the International Space Station",
+      "summary": "A SpaceX Dragon spacecraft became the first commercial spacecraft to rendezvous with and be captured at the ISS.",
+      "truth_type": "historical_record",
+      "source_ids": ["spacex_company_timeline", "nasa_mission_catalog", "unoosa_space_object_index"]
+    },
+    {
+      "id": "cctcap_awards",
+      "date": {"precision": "day", "display": "16 September 2014", "start": "2014-09-16"},
+      "era_id": "commercial_reusability",
+      "title": "NASA selects Boeing and SpaceX for commercial crew transportation",
+      "summary": "NASA awarded Commercial Crew Transportation Capability contracts to develop and certify crew transportation systems for ISS missions.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_commercial_crew", "nasa_history_policy_documents"]
+    },
+    {
+      "id": "falcon_9_land_landing",
+      "date": {"precision": "day", "display": "21 December 2015", "start": "2015-12-21"},
+      "era_id": "commercial_reusability",
+      "title": "Falcon 9 completes an orbital-class first-stage land landing",
+      "summary": "After launching payloads to orbit, the Falcon 9 first stage returned to Landing Zone 1.",
+      "truth_type": "historical_record",
+      "source_ids": ["spacex_launch_archive", "spacex_company_timeline", "faa_commercial_space"]
+    },
+    {
+      "id": "falcon_9_droneship_landing",
+      "date": {"precision": "day", "display": "8 April 2016", "start": "2016-04-08"},
+      "era_id": "commercial_reusability",
+      "title": "Falcon 9 lands on an autonomous droneship",
+      "summary": "The CRS-8 first stage landed on Of Course I Still Love You after launch to the ISS.",
+      "truth_type": "historical_record",
+      "source_ids": ["spacex_launch_archive", "spacex_company_timeline", "nasa_mission_catalog"]
+    },
+    {
+      "id": "falcon_9_first_reflight",
+      "date": {"precision": "day", "display": "30 March 2017", "start": "2017-03-30"},
+      "era_id": "commercial_reusability",
+      "title": "A recovered Falcon 9 first stage flies again",
+      "summary": "SpaceX launched and recovered a previously flown orbital-class first stage on the SES-10 mission.",
+      "truth_type": "historical_record",
+      "source_ids": ["spacex_launch_archive", "spacex_company_timeline", "faa_commercial_space"]
+    },
+    {
+      "id": "falcon_heavy_debut",
+      "date": {"precision": "day", "display": "6 February 2018", "start": "2018-02-06"},
+      "era_id": "commercial_reusability",
+      "title": "Falcon Heavy completes its demonstration flight",
+      "summary": "The first Falcon Heavy mission reached orbit and recovered both side boosters on land.",
+      "truth_type": "historical_record",
+      "source_ids": ["spacex_launch_archive", "spacex_company_timeline", "faa_commercial_space"]
+    },
+    {
+      "id": "crew_dragon_demo_1",
+      "date": {"precision": "day", "display": "3 March 2019", "start": "2019-03-03"},
+      "era_id": "commercial_reusability",
+      "title": "Crew Dragon autonomously docks with the ISS",
+      "summary": "The uncrewed Demo-1 flight demonstrated Crew Dragon's approach and docking systems at the International Space Station.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_commercial_crew", "spacex_company_timeline", "unoosa_space_object_index"]
+    },
+    {
+      "id": "crew_dragon_demo_2",
+      "date": {"precision": "day", "display": "30 May 2020", "start": "2020-05-30"},
+      "era_id": "commercial_reusability",
+      "title": "Crew Dragon Demo-2 launches astronauts",
+      "summary": "NASA astronauts Robert Behnken and Douglas Hurley launched on Falcon 9 aboard Crew Dragon, beginning the crewed flight test that supported NASA certification.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_commercial_crew", "spacex_launch_archive", "unoosa_space_object_index"]
+    },
+    {
+      "id": "perseverance_ingenuity_landing",
+      "date": {"precision": "day", "display": "18 February 2021", "start": "2021-02-18"},
+      "era_id": "multiplanetary_ambition",
+      "title": "Perseverance and Ingenuity arrive at Mars",
+      "summary": "Mars 2020 delivered the Perseverance rover and Ingenuity helicopter to Jezero crater.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_mission_catalog", "jpl_mission_catalog", "nasa_pds"]
+    },
+    {
+      "id": "ingenuity_first_powered_flight",
+      "date": {"precision": "day", "display": "19 April 2021", "start": "2021-04-19"},
+      "era_id": "multiplanetary_ambition",
+      "title": "Ingenuity makes the first powered controlled flight on another world",
+      "summary": "Ingenuity completed a brief controlled flight above the Martian surface at Jezero crater.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_mission_catalog", "jpl_mission_catalog", "nasa_pds"]
+    },
+    {
+      "id": "james_webb_launch",
+      "date": {"precision": "day", "display": "25 December 2021", "start": "2021-12-25"},
+      "era_id": "multiplanetary_ambition",
+      "title": "James Webb Space Telescope launches",
+      "summary": "An Ariane 5 launched the international observatory toward the Sun-Earth L2 region.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_mission_catalog", "esa_science_missions", "unoosa_space_object_index"]
+    },
+    {
+      "id": "starship_first_integrated_test",
+      "date": {"precision": "day", "display": "20 April 2023", "start": "2023-04-20"},
+      "era_id": "multiplanetary_ambition",
+      "title": "Starship conducts its first integrated flight test",
+      "summary": "SpaceX launched a fully integrated Starship and Super Heavy test vehicle; the flight ended before planned stage separation.",
+      "truth_type": "historical_record",
+      "source_ids": ["spacex_launch_archive", "faa_commercial_space"],
+      "evidence_note": "Outcomes must be described from completed flight records, not planned objectives."
+    },
+    {
+      "id": "chandrayaan_3_landing",
+      "date": {"precision": "day", "display": "23 August 2023", "start": "2023-08-23"},
+      "era_id": "multiplanetary_ambition",
+      "title": "Chandrayaan-3 lands near the lunar south polar region",
+      "summary": "India's Vikram lander achieved a soft landing and deployed the Pragyan rover in the Moon's southern high latitudes.",
+      "truth_type": "historical_record",
+      "source_ids": ["isro_issdc", "isro_pradan", "unoosa_space_object_index"]
+    },
+    {
+      "id": "blue_ghost_1_landing",
+      "date": {"precision": "day", "display": "2 March 2025", "start": "2025-03-02"},
+      "era_id": "multiplanetary_ambition",
+      "title": "Blue Ghost Mission 1 lands on the Moon",
+      "summary": "Firefly Aerospace's Blue Ghost lander delivered NASA science and technology payloads to Mare Crisium through the CLPS initiative.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_clps", "unoosa_space_object_index"]
+    },
+    {
+      "id": "luna_2_moon_impact",
+      "date": {"precision": "day", "display": "14 September 1959", "start": "1959-09-14"},
+      "era_id": "space_age_begins",
+      "title": "Luna 2 reaches the Moon",
+      "summary": "The Soviet Luna 2 probe became the first human-made object recorded as reaching another celestial body when it impacted the Moon.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_nssdc_chronology", "nasa_history_books"]
+    },
+    {
+      "id": "friendship_7_orbit",
+      "date": {"precision": "day", "display": "20 February 1962", "start": "1962-02-20"},
+      "era_id": "humans_and_moon",
+      "title": "John Glenn orbits Earth aboard Friendship 7",
+      "summary": "Mercury-Atlas 6 carried John Glenn on the first United States crewed orbital flight.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_history_books", "nasa_mission_catalog"]
+    },
+    {
+      "id": "gemini_4_first_us_spacewalk",
+      "date": {"precision": "day", "display": "3 June 1965", "start": "1965-06-03"},
+      "era_id": "humans_and_moon",
+      "title": "Gemini IV includes the first American spacewalk",
+      "summary": "Ed White performed the first extravehicular activity by a United States astronaut during Gemini IV.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_history_books", "nasa_jsc_oral_histories"]
+    },
+    {
+      "id": "luna_9_soft_landing",
+      "date": {"precision": "day", "display": "3 February 1966", "start": "1966-02-03"},
+      "era_id": "humans_and_moon",
+      "title": "Luna 9 makes the first successful lunar soft landing",
+      "summary": "The Soviet Luna 9 spacecraft achieved the first successful soft landing on the Moon and returned surface imagery.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_nssdc_chronology", "nasa_history_books"]
+    },
+    {
+      "id": "apollo_8_lunar_orbit",
+      "date": {"precision": "day", "display": "24 December 1968", "start": "1968-12-24"},
+      "era_id": "humans_and_moon",
+      "title": "Apollo 8 carries humans into lunar orbit",
+      "summary": "Apollo 8's crew became the first people to travel to and orbit the Moon.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_apollo_flight_journal", "nasa_history_books"]
+    },
+    {
+      "id": "apollo_13_accident",
+      "date": {"precision": "day", "display": "13 April 1970", "start": "1970-04-13"},
+      "era_id": "humans_and_moon",
+      "title": "Apollo 13's lunar landing is aborted after an oxygen-tank failure",
+      "summary": "An in-flight failure forced the mission to abandon its landing objective and focus on returning the crew safely to Earth.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_apollo_flight_journal", "nasa_history_books"]
+    },
+    {
+      "id": "pioneer_10_jupiter",
+      "date": {"precision": "day", "display": "3 December 1973", "start": "1973-12-03"},
+      "era_id": "robots_and_stations",
+      "title": "Pioneer 10 makes the first close reconnaissance of Jupiter",
+      "summary": "Pioneer 10 returned the first close-up spacecraft observations from the Jupiter system.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_nssdc_chronology", "nasa_pds"]
+    },
+    {
+      "id": "challenger_sts_51l_loss",
+      "date": {"precision": "day", "display": "28 January 1986", "start": "1986-01-28"},
+      "era_id": "robots_and_stations",
+      "title": "Challenger and its seven crew members are lost",
+      "summary": "Space Shuttle Challenger broke apart shortly after launch during STS-51L, killing all seven crew members and prompting major investigations and program changes.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_shuttle_archive", "nasa_history_books"]
+    },
+    {
+      "id": "mir_core_module_launch",
+      "date": {"precision": "day", "display": "20 February 1986", "start": "1986-02-20"},
+      "era_id": "robots_and_stations",
+      "title": "Mir's core module enters orbit",
+      "summary": "The Soviet Union launched the core of Mir, which developed into a modular, long-duration space station.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_history_books", "unoosa_space_object_index"]
+    },
+    {
+      "id": "galileo_jupiter_orbit",
+      "date": {"precision": "day", "display": "7 December 1995", "start": "1995-12-07"},
+      "era_id": "international_orbit",
+      "title": "Galileo enters orbit around Jupiter",
+      "summary": "NASA's Galileo spacecraft became the first artificial satellite of Jupiter while its atmospheric probe entered the planet's atmosphere.",
+      "truth_type": "historical_record",
+      "source_ids": ["jpl_mission_catalog", "nasa_pds"]
+    },
+    {
+      "id": "columbia_sts_107_loss",
+      "date": {"precision": "day", "display": "1 February 2003", "start": "2003-02-01"},
+      "era_id": "international_orbit",
+      "title": "Columbia and its seven crew members are lost during reentry",
+      "summary": "Space Shuttle Columbia broke apart during reentry at the end of STS-107, killing all seven crew members and leading to another major investigation and return-to-flight effort.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_shuttle_archive", "nasa_history_books"]
+    },
+    {
+      "id": "opportunity_mars_landing",
+      "date": {"precision": "day", "display": "25 January 2004 UTC", "start": "2004-01-25"},
+      "era_id": "planetary_renaissance",
+      "title": "Opportunity lands at Meridiani Planum",
+      "summary": "NASA's Opportunity rover began a Mars surface investigation that ultimately lasted far beyond its planned prime mission.",
+      "truth_type": "historical_record",
+      "source_ids": ["jpl_mission_catalog", "nasa_pds"]
+    },
+    {
+      "id": "cassini_saturn_orbit",
+      "date": {"precision": "day", "display": "1 July 2004 UTC", "start": "2004-07-01"},
+      "era_id": "planetary_renaissance",
+      "title": "Cassini enters orbit around Saturn",
+      "summary": "The Cassini spacecraft began the first dedicated orbital investigation of the Saturn system.",
+      "truth_type": "historical_record",
+      "source_ids": ["jpl_mission_catalog", "nasa_pds", "esa_planetary_science_archive"]
+    },
+    {
+      "id": "huygens_titan_landing",
+      "date": {"precision": "day", "display": "14 January 2005", "start": "2005-01-14"},
+      "era_id": "planetary_renaissance",
+      "title": "Huygens lands on Titan",
+      "summary": "ESA's Huygens probe descended through Titan's atmosphere and transmitted measurements from the surface.",
+      "truth_type": "historical_record",
+      "source_ids": ["esa_planetary_science_archive", "nasa_pds", "jpl_mission_catalog"]
+    },
+    {
+      "id": "hayabusa_sample_return",
+      "date": {"precision": "day", "display": "13 June 2010", "start": "2010-06-13"},
+      "era_id": "planetary_renaissance",
+      "title": "Hayabusa returns samples from asteroid Itokawa",
+      "summary": "JAXA's Hayabusa return capsule landed in Australia carrying material collected from asteroid Itokawa.",
+      "truth_type": "historical_record",
+      "source_ids": ["jaxa_darts", "nasa_nssdc_chronology"]
+    },
+    {
+      "id": "curiosity_mars_landing",
+      "date": {"precision": "day", "display": "6 August 2012 UTC", "start": "2012-08-06"},
+      "era_id": "planetary_renaissance",
+      "title": "Curiosity lands in Gale crater",
+      "summary": "The Mars Science Laboratory delivered the Curiosity rover using a guided-entry and sky-crane landing system.",
+      "truth_type": "historical_record",
+      "source_ids": ["jpl_mission_catalog", "nasa_pds"]
+    },
+    {
+      "id": "voyager_1_interstellar_space",
+      "date": {"precision": "day", "display": "25 August 2012", "start": "2012-08-25"},
+      "era_id": "planetary_renaissance",
+      "title": "Voyager 1 crosses the heliopause",
+      "summary": "Analysis of Voyager 1 plasma-wave and particle data placed the spacecraft beyond the heliopause and in interstellar space.",
+      "truth_type": "historical_interpretation",
+      "source_ids": ["jpl_mission_catalog", "nasa_pds", "nasa_cdaweb"],
+      "uncertainty_note": "The boundary crossing date is a scientific interpretation based on multiple instrument observations."
+    },
+    {
+      "id": "philae_comet_landing",
+      "date": {"precision": "day", "display": "12 November 2014", "start": "2014-11-12"},
+      "era_id": "planetary_renaissance",
+      "title": "Philae lands on comet 67P/Churyumov–Gerasimenko",
+      "summary": "Rosetta's Philae lander made the first landing on a comet nucleus; it bounced before coming to rest.",
+      "truth_type": "historical_record",
+      "source_ids": ["esa_planetary_science_archive", "nasa_nssdc_chronology"]
+    },
+    {
+      "id": "new_horizons_pluto_flyby",
+      "date": {"precision": "day", "display": "14 July 2015", "start": "2015-07-14"},
+      "era_id": "planetary_renaissance",
+      "title": "New Horizons flies past Pluto",
+      "summary": "NASA's New Horizons spacecraft performed the first close reconnaissance of Pluto and its moons.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_mission_catalog", "nasa_pds", "jpl_horizons_api"]
+    },
+    {
+      "id": "change_4_far_side_landing",
+      "date": {"precision": "day", "display": "3 January 2019", "start": "2019-01-03"},
+      "era_id": "multiplanetary_ambition",
+      "title": "Chang'e 4 achieves the first lunar far-side soft landing",
+      "summary": "China's Chang'e 4 lander and Yutu-2 rover reached Von Kármán crater on the Moon's far side.",
+      "truth_type": "historical_record",
+      "source_ids": ["cnsa_lunar_planetary_data", "china_nssdc", "unoosa_space_object_index"]
+    },
+    {
+      "id": "hayabusa2_sample_return",
+      "date": {"precision": "day", "display": "6 December 2020 local time", "start": "2020-12-06"},
+      "era_id": "multiplanetary_ambition",
+      "title": "Hayabusa2 returns samples from asteroid Ryugu",
+      "summary": "JAXA recovered the Hayabusa2 sample capsule in Australia after its return from asteroid Ryugu.",
+      "truth_type": "historical_record",
+      "source_ids": ["jaxa_darts", "nasa_nssdc_chronology"]
+    },
+    {
+      "id": "change_5_sample_return",
+      "date": {"precision": "day", "display": "17 December 2020 local time", "start": "2020-12-17"},
+      "era_id": "multiplanetary_ambition",
+      "title": "Chang'e 5 returns lunar samples",
+      "summary": "China's Chang'e 5 return capsule delivered newly collected lunar material to Earth.",
+      "truth_type": "historical_record",
+      "source_ids": ["cnsa_lunar_planetary_data", "china_nssdc", "unoosa_space_object_index"]
+    },
+    {
+      "id": "dart_impact_dimorphos",
+      "date": {"precision": "day", "display": "26 September 2022", "start": "2022-09-26"},
+      "era_id": "multiplanetary_ambition",
+      "title": "DART intentionally impacts Dimorphos",
+      "summary": "NASA's Double Asteroid Redirection Test struck Dimorphos in a planetary-defense technology demonstration; the orbital change was measured afterward.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_mission_catalog", "nasa_pds", "jpl_small_body_api"]
+    },
+    {
+      "id": "artemis_1_launch",
+      "date": {"precision": "day", "display": "16 November 2022", "start": "2022-11-16"},
+      "era_id": "multiplanetary_ambition",
+      "title": "Artemis I begins an uncrewed lunar test flight",
+      "summary": "NASA launched the Space Launch System and Orion spacecraft on the first integrated Artemis flight test around the Moon.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_mission_catalog", "unoosa_space_object_index", "gao_space_reports"]
+    },
+    {
+      "id": "osiris_rex_sample_return",
+      "date": {"precision": "day", "display": "24 September 2023", "start": "2023-09-24"},
+      "era_id": "multiplanetary_ambition",
+      "title": "OSIRIS-REx returns a sample from asteroid Bennu",
+      "summary": "NASA recovered the OSIRIS-REx sample capsule after its return from near-Earth asteroid Bennu.",
+      "truth_type": "historical_record",
+      "source_ids": ["nasa_mission_catalog", "nasa_pds", "jpl_small_body_api"]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0.0",
+  "retrieved_at": "2026-12-06T16:49:14.792Z",
+  "classification_policy": "Telescope images are historical scientific observations rendered with assigned representational colors. They are not unaided-eye photographs. The NASA film is a scientific visualization assembled from the same wavelength records.",
+  "objects": [
+    {
+      "id": "crab_nebula",
+      "name": "Crab Nebula",
+      "aliases": [
+        "M1",
+        "NGC 1952"
+      ],
+      "object_type": "Supernova remnant",
+      "constellation": "Taurus",
+      "distance_light_years": 6500,
+      "right_ascension": "05h 34m 31.94s",
+      "declination": "+22° 00′ 52.2″",
+      "historical_context": "The expanding remnant is associated with the supernova observed in 1054. A pulsar powers energetic structures near its center.",
+      "source_id": "nasa_crab_multiwavelength_2017",
+      "wavelengths": [
+        {
+          "id": "radio",
+          "label": "Radio",
+          "observatory": "Karl G. Jansky Very Large Array",
+          "asset_id": "crab_radio",
+          "assigned_color": "red",
+          "reveals": "Cool gas and dust shaped by the supernova winds."
+        },
+        {
+          "id": "infrared",
+          "label": "Infrared",
+          "observatory": "Spitzer Space Telescope",
+          "asset_id": "crab_infrared",
+          "assigned_color": "yellow",
+          "reveals": "Synchrotron radiation and hot gas that are not isolated in visible light alone."
+        },
+        {
+          "id": "visible",
+          "label": "Visible",
+          "observatory": "Hubble Space Telescope",
+          "asset_id": "crab_visible",
+          "assigned_color": "green",
+          "reveals": "Fine filamentary structure where the blast wave encounters surrounding material."
+        },
+        {
+          "id": "ultraviolet",
+          "label": "Ultraviolet",
+          "observatory": "XMM-Newton",
+          "asset_id": "crab_ultraviolet",
+          "assigned_color": "blue",
+          "reveals": "Hot, ionized gas in the remnant."
+        },
+        {
+          "id": "xray",
+          "label": "X-ray",
+          "observatory": "Chandra X-ray Observatory",
+          "asset_id": "crab_xray",
+          "assigned_color": "purple",
+          "reveals": "High-energy particles driven by the pulsar, including the bipolar jet structure."
+        }
+      ],
+      "credit": "Radio: VLA/NRAO/AUI/NSF; Infrared: NASA/Spitzer/JPL-Caltech; Visible: NASA, ESA, and Hubble (STScI); Ultraviolet: XMM-Newton/ESA; X-ray: NASA/Chandra/CXC."
+    },
+    {
+      "id": "pillars_of_creation",
+      "name": "Pillars of Creation",
+      "aliases": [
+        "M16",
+        "Eagle Nebula",
+        "NGC 6611"
+      ],
+      "object_type": "Star-forming region in an emission nebula",
+      "constellation": "Serpens",
+      "distance_light_years": 6500,
+      "right_ascension": "18h 18m 48.17s",
+      "declination": "−13° 48′ 26.03″",
+      "image_width_light_years": 8,
+      "source_id": "nasa_pillars_webb_2022",
+      "views": [
+        {
+          "id": "hubble_visible",
+          "label": "Hubble visible light",
+          "asset_id": "pillars_hubble_visible",
+          "observatory": "Hubble Space Telescope",
+          "release_date": "2015-01-05",
+          "reveals": "Opaque dust columns, ionized gas and illuminated edges in visible wavelengths.",
+          "credit": "NASA, ESA/Hubble and the Hubble Heritage Team."
+        },
+        {
+          "id": "webb_nircam",
+          "label": "Webb near-infrared",
+          "asset_id": "pillars_webb_nircam",
+          "observatory": "James Webb Space Telescope / NIRCam",
+          "exposure_date": "2022-08-14",
+          "filters": [
+            "F090W",
+            "F187N",
+            "F200W",
+            "F335M",
+            "F444W",
+            "F470N"
+          ],
+          "reveals": "Many young stars and semi-transparent gas and dust emphasized in Webb’s assigned-color near-infrared composite.",
+          "credit": "NASA, ESA, CSA, STScI; image processing: Joseph DePasquale, Anton Koekemoer and Alyssa Pagan (STScI)."
+        }
+      ]
+    }
+  ],
+  "learning_check": {
+    "prompt": "Which Crab Nebula wavelength view best isolates the highest-energy particles driven by the central pulsar?",
+    "answer": "xray",
+    "explanation": "Chandra’s X-ray view traces high-energy particles ejected from the pulsar and makes the bipolar structure especially clear."
+  },
+  "assets": [
+    {
+      "id": "crab_radio",
+      "file": "images/deep-sky/crab-radio.jpg",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2017/05/STScI-01EVVBE2DY6HH2H49WT0VEBC85.tif?fit=clip&h=1400&w=1400",
+      "kind": "image",
+      "bytes": 73399,
+      "sha256": "55411703C85CE6D779664E5D144605B2B8E4A1557336F7B00522581165FD4357",
+      "content_type": "image/jpeg"
+    },
+    {
+      "id": "crab_infrared",
+      "file": "images/deep-sky/crab-infrared.jpg",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2017/05/STScI-01EVVBD2HMHDWH46WT96MQR8XA.tif?fit=clip&h=1400&w=1400",
+      "kind": "image",
+      "bytes": 45788,
+      "sha256": "D9167272F95979D8F193A34F9EBBE58CA1212B3DBAA8CF0695B4FBE6AFD59489",
+      "content_type": "image/jpeg"
+    },
+    {
+      "id": "crab_visible",
+      "file": "images/deep-sky/crab-visible.jpg",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2017/05/STScI-01EVVBDBRVWMKBN234SXQ1MEA1.tif?fit=clip&h=1400&w=1400",
+      "kind": "image",
+      "bytes": 150860,
+      "sha256": "F65481200F8E2C4D3F0E967F48C921548A578DE24E8084F99D8AC9737AEBFAE7",
+      "content_type": "image/jpeg"
+    },
+    {
+      "id": "crab_ultraviolet",
+      "file": "images/deep-sky/crab-ultraviolet.jpg",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2017/05/STScI-01EVVBDF6H7WT5PZPG9REY0Q39.tif?fit=clip&h=1400&w=1400",
+      "kind": "image",
+      "bytes": 65588,
+      "sha256": "796096C5BFF22C19669216FAB0BDCD3F20FA91C3AEA62BD5DD1CA1806DFAE95D",
+      "content_type": "image/jpeg"
+    },
+    {
+      "id": "crab_xray",
+      "file": "images/deep-sky/crab-xray.jpg",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2017/05/STScI-01EVVBDXTSA7EWBWN777Z9PMHG.tif?fit=clip&h=1400&w=1400",
+      "kind": "image",
+      "bytes": 62628,
+      "sha256": "2692B8341DA587985FF74D6561121532390EDF2FAA88009EF4242D79E5788D17",
+      "content_type": "image/jpeg"
+    },
+    {
+      "id": "pillars_hubble_visible",
+      "file": "images/deep-sky/pillars-hubble-visible.jpg",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/h/heic1501a.jpg?fit=clip&w=1200&h=2000",
+      "kind": "image",
+      "bytes": 201638,
+      "sha256": "A633B7DF96F3ADD71B623B7A27DE0ABCE373FB10BA8715CC3F6C104CFCA8C105",
+      "content_type": "image/jpeg"
+    },
+    {
+      "id": "pillars_webb_nircam",
+      "file": "images/deep-sky/pillars-webb-nircam.jpg",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/10/STScI-01GGF8H15VZ09MET9HFBRQX4S3.png?fit=clip&w=1200&h=2000",
+      "kind": "image",
+      "bytes": 6260066,
+      "sha256": "9812D3CE486F2F106909FDF0C1E31B7E06C3B02F78ED0168316E3261235FFA78",
+      "content_type": "image/png"
+    },
+    {
+      "id": "crab_spectrum_film",
+      "file": "video/crab-spectrum-36s.mp4",
+      "url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/supernova-remnant/STScI-01EVSEE68SYHV63GZBJWKPD7GH.mp4/jcr:content/renditions/36%20sec.mp4",
+      "kind": "video",
+      "bytes": 4505457,
+      "sha256": "92E229DE51F9B190183C106374D3C1F315AA963E5D387EB1582E58939E21FF99",
+      "content_type": "video/mp4"
+    }
+  ]
+}
