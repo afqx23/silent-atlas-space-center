@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (file) => fs.readFile(path.join(root, file), 'utf8');
+
+test('history is an editorial filmstrip with an accessible live chapter readout', async () => {
+  const html = await read('src/index.html');
+  const app = await read('src/app.js');
+  const css = await read('src/styles.css');
+  assert.match(html, /id="history-readout"[^>]*aria-live="polite"/);
+  assert.match(html, /archive 01—10/);
+  assert.match(html, /data-history-filter="historical_record"/);
+  assert.match(html, /id="history-filter-note"/);
+  assert.match(html, /id="history-motion-toggle"[^>]*aria-pressed="false"/);
+  assert.match(app, /const setupHistoryInteraction = \(\) =>/);
+  assert.match(app, /const applyHistoryFilter = \(filter = 'all'\) =>/);
+  assert.match(app, /setupHistoryFilters\(\)/);
+  assert.match(app, /const setupHistoryMotionToggle = \(\) =>/);
+  assert.match(app, /motion-paused/);
+  assert.match(app, /data-era-index/);
+  assert.match(app, /event-open">Open</);
+  assert.match(app, /const setupCinematicSurfaces = \(\) =>/);
+  assert.match(app, /const renderEraCinema = \(era\) =>/);
+  assert.match(css, /0\.33 history filmstrip/);
+  assert.match(css, /\.era-spine/);
+  assert.match(css, /\.history-heading-row/);
+  assert.match(css, /\.history-filter-row/);
+  assert.match(css, /\.timeline-shell \.event-card\[hidden\]/);
+  assert.match(css, /0\.34 cinematic surface language/);
+  assert.match(css, /@keyframes cinematic-title-in/);
+  assert.match(css, /\.era-cinema/);
+  assert.match(css, /\.history-motion-toggle/);
+  assert.match(css, /@keyframes era-orbit-drift/);
+  assert.match(css, /animation-range: entry 0% cover 24%/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+});
